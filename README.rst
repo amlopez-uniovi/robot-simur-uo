@@ -16,6 +16,12 @@
 robot-simur-uo
 ==============
 
+.. warning::
+
+   **ESTABILIZACIÓN DOCENTE EN CURSO.** Esta rama parte de la API original y
+   evita la refactorización experimental. Todavía no debe entregarse al
+   alumnado hasta completar la verificación indicada en ``STABILIZATION.md``.
+
 Librería Python para simulación y control de robots en contexto docente
 
 **Documentación:** https://robot-simur-uo.readthedocs.io/es/latest/
