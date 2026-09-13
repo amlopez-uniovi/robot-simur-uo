@@ -15,6 +15,10 @@ Fecha: 13 de septiembre de 2026.
 | Correspondencia entre cada mundo y su controlador | Correcta tras reparar `RosBot skeleton world.wbt` |
 | Búsqueda de rutas `EXTERNPROTO` absolutas | Correcta tras sustituir tres rutas locales |
 | Correspondencia entre función importada y función ejecutada | Correcta tras reparar dos lanzadores de mapeado |
+| Dependencias utilizadas frente a metadatos de instalación | `numpy` y `matplotlib` declaradas en el paquete y en la documentación |
+| Importación de `robot_simur_uo`, `EPuck` y `RosBot` | Correcta con el código fuente local |
+| Referencias Python a nombres no definidos | Ninguna detectada |
+| Métodos duplicados en los controladores | Eliminada la duplicación de `calculate_control_commands()` |
 
 ## Limitación del equipo actual
 
