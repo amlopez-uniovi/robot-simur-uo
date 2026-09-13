@@ -275,7 +275,6 @@ class RosBot(WebotsDifferentialRobotLGC):
             log_lines.append(f"    Height: {camera_rgb.getHeight()}px")
             log_lines.append(f"    FOV: {camera_rgb.getFov():.4f}rad")
             log_lines.append(f"    Near: {camera_rgb.getNear():.4f}m")
-            log_lines.append(f"    Far: {camera_rgb.getFar():.4f}m")
             
             # Cámara de profundidad
             log_lines.append(f"  Depth Camera:")
@@ -316,4 +315,3 @@ class RosBot(WebotsDifferentialRobotLGC):
         
         # Llamar al método base para manejar la salida
         super().log_devices(to_terminal, to_file)
-

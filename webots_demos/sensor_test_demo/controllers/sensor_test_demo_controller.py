@@ -64,8 +64,9 @@ def run_sensor_test_demo(RobotClass):
         # Girar a la izquierda continuamente
         robot.turn_left()
 
-        # Log completo de todos los dispositivos (incluye LiDAR con ángulos)
-        #robot.log_devices()
+        # Mostrar periódicamente todos los motores y sensores disponibles.
+        if iteration % 25 == 0:
+            robot.log_devices()
 
 
         #plotear informacion de obstaculo mas cercano
@@ -82,7 +83,8 @@ def run_sensor_test_demo(RobotClass):
             #print(robot.get_lidar_manager().print_all_lidar_data())
             #print(f"Obstáculo más cercano: ángulo={math.degrees(angulo):.1f}°, distancia={distancia:.2f} m")
             #print(f"local_coordinates: {local_coordinates}")
-            print(f"Coordenadas globales: {tf}")
+            if iteration % 10 == 0:
+                print(f"Coordenadas globales: {tf}")
             #print(f"\n")
             #print(f"\n")
 

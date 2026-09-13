@@ -20,19 +20,22 @@ Fecha: 13 de septiembre de 2026.
 | Referencias Python a nombres no definidos | Ninguna detectada |
 | Métodos duplicados en los controladores | Eliminada la duplicación de `calculate_control_commands()` |
 
-## Limitación del equipo actual
+## Entorno utilizado
 
-El ejecutable de Webots instalado en este equipo aborta antes de abrir un
-mundo con este mensaje:
+Se ha utilizado Webots R2025a en un Mac `arm64`. El arranque nativo falla por
+una incompatibilidad de Qt:
 
 ```text
 Incompatible processor. This Qt build requires the following features: neon
 ```
 
-El equipo es `arm64` y la aplicación contiene binarios `arm64` y `x86_64`, por
-lo que debe revisarse o reinstalarse Webots antes de completar la validación
-visual. Esta incidencia afecta al entorno instalado, no demuestra un fallo de
-la librería.
+La versión `x86_64` funciona mediante Rosetta y ha permitido ejecutar los
+mundos en modo rápido y sin renderizado. Para la ejecución se indicó
+temporalmente `/opt/anaconda3/bin/python` como intérprete de Webots. La
+preferencia original quedó restaurada al finalizar.
+
+La ejecución sin renderizado permite comprobar controladores, dispositivos y
+mensajes, pero no sustituye una inspección visual del movimiento.
 
 ## Comprobación manual prioritaria en Webots
 
@@ -44,11 +47,11 @@ Mundo:
 webots_demos/_skeleton_demo/worlds/epuck skeleton world.wbt
 ```
 
-- [ ] El mundo abre sin errores de `EXTERNPROTO`.
-- [ ] Webots encuentra `epuck_skeleton_controller`.
+- [x] El mundo abre sin errores de `EXTERNPROTO`.
+- [x] Webots encuentra `epuck_skeleton_controller`.
 - [ ] El robot avanza en línea recta a baja velocidad.
 - [ ] Al detener el controlador, los motores quedan parados.
-- [ ] La consola no muestra excepciones.
+- [x] La consola no muestra excepciones durante la ejecución observada.
 
 ### Demo mínima con RosBot
 
@@ -58,11 +61,11 @@ Mundo:
 webots_demos/_skeleton_demo/worlds/RosBot skeleton world.wbt
 ```
 
-- [ ] Webots encuentra `rosbot_skeleton_controller`.
+- [x] Webots encuentra `rosbot_skeleton_controller`.
 - [ ] El robot avanza en línea recta a baja velocidad.
 - [ ] Las cuatro ruedas giran en el sentido esperado.
 - [ ] Al detener el controlador, los motores quedan parados.
-- [ ] La consola no muestra excepciones.
+- [x] La consola no muestra excepciones durante la ejecución observada.
 
 ### Sensores del RosBot
 
@@ -72,14 +75,30 @@ Mundo:
 webots_demos/sensor_test_demo/worlds/RosBot sensor test world.wbt
 ```
 
-- [ ] Se inicializan GPS, brújula y LiDAR.
-- [ ] Se inicializan acelerómetro, giróscopo y brújula de la IMU.
-- [ ] Se leen los cuatro sensores de distancia.
-- [ ] Se leen los cuatro encoders.
-- [ ] Se obtiene una imagen RGB.
-- [ ] Se obtiene una imagen de profundidad.
-- [ ] El robot gira y se detiene al completar la demo.
-- [ ] `robot.log_devices()` no informa de atributos inexistentes.
+- [x] Se inicializan GPS, brújula y LiDAR.
+- [x] Se inicializan acelerómetro, giróscopo y brújula de la IMU.
+- [x] Se leen los cuatro sensores de distancia.
+- [x] Se leen los cuatro encoders.
+- [x] Se obtiene una imagen RGB de 640 × 480.
+- [x] Se obtiene una imagen de profundidad de 640 × 480.
+- [x] Los motores izquierdos y derechos reciben velocidades opuestas durante el giro.
+- [x] El robot completa un giro de 362,2° y el controlador finaliza correctamente.
+- [x] `robot.log_devices()` no informa de atributos inexistentes.
+
+### Sensores del e-puck
+
+Mundo:
+
+```text
+webots_demos/sensor_test_demo/worlds/epuck sensor test world.wbt
+```
+
+- [x] Se inicializan GPS, brújula y LiDAR.
+- [x] Se leen los ocho sensores de proximidad.
+- [x] Se obtiene una imagen RGB de 52 × 39.
+- [x] Los motores reciben velocidades opuestas durante el giro.
+- [x] El robot completa un giro de 361,3° y el controlador finaliza correctamente.
+- [x] La consola no muestra excepciones.
 
 ## Procedimiento común
 
