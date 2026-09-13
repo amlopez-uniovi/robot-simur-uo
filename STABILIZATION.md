@@ -25,8 +25,8 @@ modificar las demos antes de estudiar patrones arquitectónicos.
 - No se reorganizará todo el paquete en una única modificación.
 - No se eliminará una API pública sin disponer de una transición sencilla.
 
-La propuesta que explora esas ideas se conserva por separado en
-`refactor/mobile-robot-abstraction` y está marcada como experimental.
+La propuesta experimental que exploraba esas ideas se descartó. Esta rama no
+depende de ella ni pretende recuperarla durante la estabilización docente.
 
 ## Reglas de estabilización
 
@@ -34,10 +34,10 @@ La propuesta que explora esas ideas se conserva por separado en
    posible.
 2. Corregir primero fallos reproducibles; refactorizar solo el código necesario
    para corregirlos.
-3. Añadir una prueba por cada comportamiento corregido.
-4. Separar las pruebas automáticas de las comprobaciones manuales en Webots.
-5. Probar e-puck y RosBot cuando una modificación afecte a la clase base.
-6. Documentar con claridad qué se ha probado y qué queda pendiente.
+3. No añadir nuevas pruebas automáticas durante esta primera fase.
+4. Registrar las comprobaciones manuales realizadas en Webots.
+5. Comprobar e-puck y RosBot cuando una modificación afecte a la clase base.
+6. Documentar con claridad qué se ha comprobado y qué queda pendiente.
 7. Evitar dependencias nuevas salvo que sean imprescindibles.
 
 ## Punto de partida
@@ -56,16 +56,15 @@ La propuesta que explora esas ideas se conserva por separado en
 ### 1. Entorno reproducible
 
 - comprobar la instalación editable;
-- verificar las dependencias de pruebas;
-- ejecutar las pruebas en las versiones de Python admitidas;
+- comprobar que los módulos y controladores se pueden cargar;
 - evitar que archivos generados o de estado local entren en Git.
 
 ### 2. Núcleo matemático
 
-- probar conversiones de coordenadas y poses;
-- probar la conversión de velocidad lineal y angular a velocidades de rueda;
-- probar saturaciones y casos límite;
-- probar mapas y waypoints sin arrancar Webots.
+- comprobar manualmente conversiones de coordenadas y poses;
+- comprobar la conversión de velocidad lineal y angular a velocidades de rueda;
+- revisar saturaciones y casos límite;
+- revisar mapas y waypoints sin cambiar sus interfaces.
 
 ### 3. Robots y sensores
 
@@ -92,7 +91,7 @@ La propuesta que explora esas ideas se conserva por separado en
 
 La rama podrá considerarse preparada cuando:
 
-- las pruebas automáticas pasen en un entorno limpio;
+- la instalación y la importación funcionen en un entorno limpio;
 - todas las demos incluidas tengan una comprobación manual registrada;
 - el tutorial inicial pueda completarse siguiendo únicamente sus
   instrucciones;

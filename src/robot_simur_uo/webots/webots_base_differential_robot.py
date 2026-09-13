@@ -149,6 +149,21 @@ class WebotsDifferentialRobotLGC(IDifferentialRobot):
         """Obtener el GpsManager configurado"""
         return self.gps_manager
 
+    def get_gps_position(self):
+        """Devuelve la posición ``[x, y, z]`` proporcionada por el GPS."""
+        if self.gps_manager is None:
+            raise RuntimeError("El robot no dispone de un GPS configurado")
+        return self.gps_manager.get_position()
+
+    def get_compass_orientation(self):
+        """Devuelve el vector de la brújula y el ángulo de orientación."""
+        if self.compass_manager is None:
+            raise RuntimeError("El robot no dispone de una brújula configurada")
+
+        direction = self.compass_manager.get_direction()
+        angle = math.pi / 2 - math.atan2(direction[1], direction[0])
+        return direction, angle
+
     #Gestión de la Pose
                 
     def get_pose(self) -> RobotPose:
@@ -158,10 +173,8 @@ class WebotsDifferentialRobotLGC(IDifferentialRobot):
         Returns:
             Pose actual del robot
         """
-        gps_position = self.gps_manager.get_position()
-
-        direction = self.compass_manager.get_direction()
-        angle = math.pi / 2 - math.atan2(direction[1], direction[0])
+        gps_position = self.get_gps_position()
+        _, angle = self.get_compass_orientation()
 
         self.pose = RobotPose(gps_position[0], gps_position[1], angle)
 
@@ -266,4 +279,3 @@ class WebotsDifferentialRobotLGC(IDifferentialRobot):
         if time_step is None:
             time_step = self.time_step
         return self.robot.step(time_step)
-     

@@ -1,9 +1,4 @@
-"""
-Script de entrada para ejecutar la demo básica con el robot EPuck.
-
-Ejemplo:
-    $ python epuck_basic_controller.py
-"""
+"""Punto de entrada de Webots para la demo mínima con e-puck."""
 
 from robot_simur_uo.webots.epuck_robot import EPuck
 import sys

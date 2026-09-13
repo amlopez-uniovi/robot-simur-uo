@@ -45,9 +45,10 @@ class EPuck(WebotsDifferentialRobotLGC):
     def _init_lidar_manager(self):
         """Inicializar LidarManager con auto-detección del dispositivo"""
         super()._init_lidar_manager()
-        
-        print("Configurando LidarManager para e-puck...")
-        self.lidar_manager.set_sweep_range((math.pi, -math.pi))  # Rango completo de 360 grados
+
+        if self.lidar_manager is not None:
+            print("Configurando LidarManager para e-puck...")
+            self.lidar_manager.set_sweep_range((math.pi, -math.pi))
         
     def _init_specific_components(self  ):
         """Inicializar componentes específicos del e-puck"""

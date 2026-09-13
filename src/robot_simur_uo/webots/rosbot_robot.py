@@ -47,10 +47,10 @@ class RosBot(WebotsDifferentialRobotLGC):
     def _init_lidar_manager(self):
         """Inicializar LidarManager con auto-detección del dispositivo"""
         super()._init_lidar_manager()
-        
-        print("Configurando LidarManager para e-puck...")
-        #self.lidar_manager.set_sweep_range((0.0, -2*math.pi))  # Rango completo de 360 grados
-        self.lidar_manager.set_sweep_range((math.pi, -math.pi))  # Rango completo de 360 grados
+
+        if self.lidar_manager is not None:
+            print("Configurando LidarManager para RosBot...")
+            self.lidar_manager.set_sweep_range((math.pi, -math.pi))
      
     def _init_specific_components(self):
         """Inicializar componentes específicos del RosBot"""
@@ -122,6 +122,18 @@ class RosBot(WebotsDifferentialRobotLGC):
     def get_imu_manager(self) -> ImuManager:
         """Obtener el gestor de IMU para acceder a acelerómetro, giroscopio y brújula"""
         return self.imu_manager
+
+    def get_accelerometer_values(self):
+        """Devuelve la aceleración medida por la IMU."""
+        return self.imu_manager.get_accelerometer()
+
+    def get_gyro_values(self):
+        """Devuelve la velocidad angular medida por la IMU."""
+        return self.imu_manager.get_gyro()
+
+    def get_imu_compass_values(self):
+        """Devuelve el campo magnético medido por la IMU."""
+        return self.imu_manager.get_compass()
     
     def get_distance_sensor_values(self):
         """Obtener valores de los sensores de distancia (específico del RosBot)"""
@@ -254,26 +266,28 @@ class RosBot(WebotsDifferentialRobotLGC):
         
         # 10. Cámaras RGB y Depth (propiedades directas)
         try:
+            camera_rgb = self.rgb_camera_manager.camera
+            camera_depth = self.depth_camera_manager.camera
             log_lines.append(f"Cameras:")
             # Cámara RGB
             log_lines.append(f"  RGB Camera:")
-            log_lines.append(f"    Width: {self.camera_rgb.getWidth()}px")
-            log_lines.append(f"    Height: {self.camera_rgb.getHeight()}px")
-            log_lines.append(f"    FOV: {self.camera_rgb.getFov():.4f}rad")
-            log_lines.append(f"    Near: {self.camera_rgb.getNear():.4f}m")
-            log_lines.append(f"    Far: {self.camera_rgb.getFar():.4f}m")
+            log_lines.append(f"    Width: {camera_rgb.getWidth()}px")
+            log_lines.append(f"    Height: {camera_rgb.getHeight()}px")
+            log_lines.append(f"    FOV: {camera_rgb.getFov():.4f}rad")
+            log_lines.append(f"    Near: {camera_rgb.getNear():.4f}m")
+            log_lines.append(f"    Far: {camera_rgb.getFar():.4f}m")
             
             # Cámara de profundidad
             log_lines.append(f"  Depth Camera:")
-            log_lines.append(f"    Width: {self.camera_depth.getWidth()}px")
-            log_lines.append(f"    Height: {self.camera_depth.getHeight()}px")
-            log_lines.append(f"    Min range: {self.camera_depth.getMinRange():.4f}m")
-            log_lines.append(f"    Max range: {self.camera_depth.getMaxRange():.4f}m")
+            log_lines.append(f"    Width: {camera_depth.getWidth()}px")
+            log_lines.append(f"    Height: {camera_depth.getHeight()}px")
+            log_lines.append(f"    Min range: {camera_depth.getMinRange():.4f}m")
+            log_lines.append(f"    Max range: {camera_depth.getMaxRange():.4f}m")
             
             # Estado de imágenes
             try:
-                rgb_image = self.camera_rgb.getImage()
-                depth_image = self.camera_depth.getRangeImage()
+                rgb_image = camera_rgb.getImage()
+                depth_image = camera_depth.getRangeImage()
                 if rgb_image:
                     log_lines.append(f"    RGB image data: {len(rgb_image)} bytes available")
                 else:
@@ -302,5 +316,4 @@ class RosBot(WebotsDifferentialRobotLGC):
         
         # Llamar al método base para manejar la salida
         super().log_devices(to_terminal, to_file)
-
 

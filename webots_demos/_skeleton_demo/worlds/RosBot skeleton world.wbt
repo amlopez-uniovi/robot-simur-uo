@@ -53,6 +53,6 @@ Rosbot {
   hidden angularVelocity_5 -1.98550053280821 0.23955731049805307 1.380658330849143e-08
   translation 0.05790567712993736 -1.7236571989906515 -0.0005625852434034961
   rotation -1.5967340726606063e-05 1.7912313901708202e-05 0.9999999997120965 1.45072344045886
-  controller "rosbot_basic_controller"
+  controller "rosbot_skeleton_controller"
   # lidarSlot eliminado para usar la configuración por defecto del PROTO
 }

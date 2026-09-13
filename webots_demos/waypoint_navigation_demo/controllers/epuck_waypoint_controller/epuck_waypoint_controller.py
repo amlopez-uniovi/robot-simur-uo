@@ -1,14 +1,5 @@
 
-import sys
-import os
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-"""
-Script de entrada para ejecutar la demo de navegación por waypoints usando el robot EPuck.
-
-Ejemplo:
-    $ python epuck_waypoint_controller.py
-"""
+"""Punto de entrada de Webots para la demo de waypoints con e-puck."""
 
 from robot_simur_uo.webots.epuck_robot import EPuck
 import sys
