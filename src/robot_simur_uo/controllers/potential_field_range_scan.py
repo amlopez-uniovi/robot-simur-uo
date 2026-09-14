@@ -1,17 +1,20 @@
 import math
 from .navigation_lookahead import NavigationLookAhead
 from typing import Tuple
+from ..capabilities import RANGE_SCAN
 
-class NavigationPotentialFieldController(NavigationLookAhead):
+class PotentialFieldRangeScanController(NavigationLookAhead):
     """
     Controlador de navegación usando campos potenciales.
 
     Ejemplo:
-        >>> ctrl = NavigationPotentialFieldController()
+        >>> ctrl = PotentialFieldRangeScanController()
         >>> ctrl.set_target(1.0, 2.0)
         >>> v, w = ctrl.calculate_control_commands(0, 0, 0, 0.5, 0.5)
         >>> print(v, w)
     """
+    required_capabilities = NavigationLookAhead.required_capabilities | {RANGE_SCAN}
+
     def __init__(self, linear_gain: float = 2.0, steering_gain: float = 2.0,
                  attraction_gain: float = 0.1, repulsion_gain: float = 0.1, repulsion_threshold: float = 2.0, look_ahead_distance: float = 0.5):
         super().__init__(linear_gain, steering_gain, look_ahead_distance)
@@ -100,5 +103,4 @@ class NavigationPotentialFieldController(NavigationLookAhead):
         print(f"\t[PF] Goal virtual: x={goal_x:.3f}, y={goal_y:.3f}")
        
         return drive_speed, steering_speed
-
 

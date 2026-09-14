@@ -56,6 +56,7 @@ def run_waypoint_navigation_demo(RobotClass):
         cycle_waypoints=True,      # Repetir la ruta indefinidamente
         lookahead_factor=0.25      # Factor de lookahead optimizado para RosBot
     )
+    controller.check_compatibility(robot)
     
     iteration_count = 0
     

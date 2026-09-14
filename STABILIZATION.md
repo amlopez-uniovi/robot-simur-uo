@@ -19,7 +19,9 @@ modificar las demos antes de estudiar patrones arquitectónicos.
 ## Qué no se hará en esta rama
 
 - No se introducirá un nuevo `Runtime`.
-- No se sustituirán los métodos de sensores por un registro de capacidades.
+- No se sustituirán los métodos directos de sensores por una arquitectura de
+  proveedores. Se mantiene únicamente un catálogo declarativo y sencillo para
+  comprobar la compatibilidad de los controladores.
 - No se exigirán observaciones tipadas, proveedores de pose ni árboles de
   transformaciones.
 - No se reorganizará todo el paquete en una única modificación.

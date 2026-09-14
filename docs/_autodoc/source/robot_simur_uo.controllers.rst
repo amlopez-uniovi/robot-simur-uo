@@ -1,5 +1,5 @@
-# Archivo vacío para evitar duplicidad de documentación.
-====================================
+Controladores
+=============
 
 .. automodule:: robot_simur_uo.controllers
    :no-index:
@@ -18,10 +18,10 @@ robot\_simur\_uo.controllers.navigation module
    :show-inheritance:
    :undoc-members:
 
-robot\_simur\_uo.controllers.navigation\_bug0 module
-----------------------------------------------------
+robot\_simur\_uo.controllers.bug0\_range\_scan module
+------------------------------------------------------
 
-.. automodule:: robot_simur_uo.controllers.navigation_bug0
+.. automodule:: robot_simur_uo.controllers.bug0_range_scan
    :members:
    :show-inheritance:
    :undoc-members:
@@ -34,10 +34,10 @@ robot\_simur\_uo.controllers.navigation\_lookahead module
    :show-inheritance:
    :undoc-members:
 
-robot\_simur\_uo.controllers.navigation\_potential\_field module
-----------------------------------------------------------------
+robot\_simur\_uo.controllers.potential\_field\_range\_scan module
+------------------------------------------------------------------
 
-.. automodule:: robot_simur_uo.controllers.navigation_potential_field
+.. automodule:: robot_simur_uo.controllers.potential_field_range_scan
    :members:
    :show-inheritance:
    :undoc-members:

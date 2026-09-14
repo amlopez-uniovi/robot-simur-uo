@@ -10,10 +10,13 @@ Ejemplo:
 
 import math
 from typing import Tuple, Optional
+from ..capabilities import DIFFERENTIAL_DRIVE, POSE_2D
 
 
 class NavigationController:
     """Controlador para navegación básica de robots."""
+
+    required_capabilities = frozenset({DIFFERENTIAL_DRIVE, POSE_2D})
     
     def __init__(self, linear_gain: float = 2.0, steering_gain: float = 2.0):
         """
@@ -27,6 +30,13 @@ class NavigationController:
         self.target_y: Optional[float] = None
         self.linear_gain = linear_gain  # Ganancia lineal para velocidad
         self.steering_gain = steering_gain  # Ganancia angular para velocidad
+
+    def check_compatibility(self, robot) -> None:
+        """Comprueba al arrancar que el robot ofrece lo que necesita el controlador."""
+        robot.require_capabilities(
+            self.required_capabilities,
+            consumer_name=type(self).__name__,
+        )
         
     def set_target(self, x: float, y: float, tol: float = 0.1):
         """

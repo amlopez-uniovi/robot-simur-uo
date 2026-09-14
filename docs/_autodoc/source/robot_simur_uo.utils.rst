@@ -1,5 +1,5 @@
-# Archivo vacío para evitar duplicidad de documentación.
-==============================
+Utilidades
+==========
 
 .. automodule:: robot_simur_uo.utils
    :no-index:
@@ -70,14 +70,6 @@ robot\_simur\_uo.utils.probabilistic\_logodds\_grid\_map module
 ---------------------------------------------------------------
 
 .. automodule:: robot_simur_uo.utils.probabilistic_logodds_grid_map
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
-robot\_simur\_uo.utils.test\_coordinates module
------------------------------------------------
-
-.. automodule:: robot_simur_uo.utils.test_coordinates
    :members:
    :show-inheritance:
    :undoc-members:

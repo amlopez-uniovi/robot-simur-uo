@@ -7,6 +7,7 @@ from robot_simur_uo.utils.grid_map import GridMap
 from robot_simur_uo.utils.probabilistic_grid_map import ProbabilisticGridMap
 from robot_simur_uo.utils.probabilistic_logodds_grid_map import ProbabilisticLogOddsGridMap
 from robot_simur_uo.utils.coordinates import transform_points
+from robot_simur_uo.capabilities import RANGE_SCAN
 import math
 
 def run_random_navigation_mapping_demo(RobotClass):
@@ -29,6 +30,8 @@ def run_random_navigation_mapping_demo(RobotClass):
         steering_gain=2.5,
         goal_tolerance=0.1
     )
+    controller.check_compatibility(robot)
+    robot.require_capabilities({RANGE_SCAN}, "La demo de mapeo")
     iteration_count = 0
     fig_visualizacion = None
     # Bucle principal de control

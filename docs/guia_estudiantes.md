@@ -9,7 +9,7 @@
 **robot-simur-uo** es una librería Python para **simulación y control de robots** en el contexto docente de la Universidad de Oviedo. Proporciona:
 
 - **Controladores** de navegación (Bug0, lookahead, campos potenciales, random, waypoints).
-- **Interfaces de robot** (base, diferencial, Ackermann).
+- **Interfaces de robot** (base y diferencial).
 - **Adaptadores Webots** (e-puck, RosBot).
 - **Utilidades**: sensores, mapas de ocupación, coordenadas, waypoints, visualización ASCII.
 
@@ -43,3 +43,41 @@ source .venv/bin/activate
 # 3) Instala en modo editable
 pip install -U pip setuptools setuptools_scm wheel
 pip install -e .
+```
+
+---
+
+## 3) Comprueba el robot antes de usar un controlador
+
+Los sensores físicos y las capacidades funcionales se muestran por separado:
+
+```python
+from robot_simur_uo.webots import RosBot
+
+robot = RosBot()
+
+print(robot.get_sensor_types())
+print(robot.get_capabilities())
+```
+
+Cada controlador declara la información y actuación que necesita:
+
+```python
+from robot_simur_uo.controllers import Bug0RangeScanController
+
+controller = Bug0RangeScanController()
+print(controller.required_capabilities)
+```
+
+La comprobación debe hacerse una vez, antes del bucle de Webots:
+
+```python
+controller.check_compatibility(robot)
+
+while robot.step() != -1:
+    # leer, decidir y actuar
+    ...
+```
+
+Consulta el tutorial de jerarquía para ver el diagrama completo y la relación
+entre robots, sensores y controladores.

@@ -1,5 +1,5 @@
-# Archivo vacío para evitar duplicidad de documentación.
-===============================
+Webots
+======
 
 .. automodule:: robot_simur_uo.webots
    :no-index:
@@ -26,10 +26,10 @@ robot\_simur\_uo.webots.rosbot\_robot module
    :show-inheritance:
    :undoc-members:
 
-robot\_simur\_uo.webots.webots\_base\_differential\_robot module
-----------------------------------------------------------------
+robot\_simur\_uo.webots.webots\_differential\_robot\_with\_lidar\_gps\_compass module
+---------------------------------------------------------------------------------------
 
-.. automodule:: robot_simur_uo.webots.webots_base_differential_robot
+.. automodule:: robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass
    :members:
    :show-inheritance:
    :undoc-members:

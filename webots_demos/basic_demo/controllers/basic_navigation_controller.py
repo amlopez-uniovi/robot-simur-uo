@@ -14,6 +14,7 @@ def run_basic_demo(RobotClass):
     """
     robot = RobotClass()
     controller = NavigationController(linear_gain=1.0, steering_gain=2.0)
+    controller.check_compatibility(robot)
     controller.set_target(-1.0, 0.5, tol=0.1)
     iteration = 0
     print(f"Iniciando demo básica para {RobotClass.__name__}...")

@@ -34,9 +34,13 @@ Descripción
 Proporciona:
 
 - **Controladores** de navegación (Bug0, lookahead, campos potenciales, random, waypoints)
-- **Interfaces de robot** (base, diferencial, Ackermann)
+- **Interfaces de robot** (base y diferencial)
 - **Adaptadores Webots** (e-puck, RosBot)
 - **Utilidades**: sensores, mapas de ocupación, coordenadas, waypoints, visualización ASCII
+
+Los robots declaran por separado sus sensores físicos y sus capacidades
+funcionales. Los controladores indican las capacidades que requieren y
+comprueban su compatibilidad con el robot antes de iniciar el bucle de control.
 
 El objetivo es que el alumnado pueda **experimentar rápido** con robots simulados y luego **profundizar** en el código.
 

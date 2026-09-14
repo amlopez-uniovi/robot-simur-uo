@@ -5,6 +5,7 @@ Define los métodos comunes que deben implementar todas las clases de robot.
 """
 
 from abc import ABC, abstractmethod
+from typing import Iterable, FrozenSet
 from ..utils.coordinates import RobotPose
 import math
 
@@ -21,8 +22,35 @@ class IRobotBase(ABC):
     
     def __init__(self):
         """Inicializa el robot con pose y estado básico."""
-        
         self.pose = RobotPose(0.0, 0.0, 0.0)
+        self.capabilities = set()
+        self.sensor_types = set()
+
+    def get_capabilities(self) -> FrozenSet[str]:
+        """Devuelve las capacidades funcionales disponibles en el robot."""
+        return frozenset(self.capabilities)
+
+    def get_sensor_types(self) -> FrozenSet[str]:
+        """Devuelve los tipos de sensores físicos incorporados al robot."""
+        return frozenset(self.sensor_types)
+
+    def supports(self, required_capabilities: Iterable[str]) -> bool:
+        """Indica si el robot ofrece todas las capacidades solicitadas."""
+        return set(required_capabilities).issubset(self.capabilities)
+
+    def require_capabilities(
+        self,
+        required_capabilities: Iterable[str],
+        consumer_name: str = "El componente",
+    ) -> None:
+        """Comprueba compatibilidad y explica claramente cualquier carencia."""
+        missing = set(required_capabilities) - self.capabilities
+        if missing:
+            missing_text = ", ".join(sorted(missing))
+            raise RuntimeError(
+                f"{consumer_name} no es compatible con {type(self).__name__}. "
+                f"Faltan las capacidades: {missing_text}."
+            )
     
     # Métodos implementados (comunes para todos los robots)
     @abstractmethod

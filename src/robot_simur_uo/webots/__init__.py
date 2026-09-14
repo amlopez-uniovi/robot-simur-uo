@@ -2,13 +2,15 @@
 Módulo webots para robot_simur_uo.
 
 Contiene las clases para interactuar con robots en Webots:
-	- WebotsDifferentialRobotLGC: Clase base para robots diferenciales con LiDAR, GPS y Compass
+	- WebotsDifferentialRobotWithLidarGpsCompass: base diferencial con LiDAR, GPS y brújula
 	- EPuck: Implementación específica para robot E-puck
 	- RosBot: Implementación específica para robot RosBot
 """
 
-from .webots_base_differential_robot import WebotsDifferentialRobotLGC
+from .webots_differential_robot_with_lidar_gps_compass import (
+    WebotsDifferentialRobotWithLidarGpsCompass,
+)
 from .epuck_robot import EPuck
 from .rosbot_robot import RosBot
 
-__all__ = ['WebotsDifferentialRobotLGC', 'EPuck', 'RosBot']
+__all__ = ['WebotsDifferentialRobotWithLidarGpsCompass', 'EPuck', 'RosBot']

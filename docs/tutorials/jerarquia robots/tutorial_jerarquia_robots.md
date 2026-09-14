@@ -1,9 +1,9 @@
 
-# Guía didáctica: Jerarquía de robots diferenciales y cómo usarla
+# Guía didáctica: jerarquía de robots y capacidades
 
 > ![Diagrama UML de la jerarquía de robots](robot_hierarchy.png)
 >
-> El objetivo aprender, desde cero, a **usar** y **extender** la jerarquía.
+> El objetivo es aprender, desde cero, a **usar** y **extender** la jerarquía.
 
 ---
 
@@ -11,34 +11,76 @@
 - Controlar un robot diferencial mediante una **API estable** (simulador u hardware).
 - Entender la separación entre **interfaz** (qué) e **implementación** (cómo).
 - Extender la jerarquía creando nuevas clases concretas.
-- Escribir pruebas básicas para validar su implementación.
+- Reconocer qué capacidades requiere un controlador antes de ejecutarlo.
 
 ---
 
 ## 2) Mapa mental de capas (sin repetir el UML)
 
-1. **`IRobotBase`**: capacidades mínimas (pose, comando general, parada, ciclo de control).
+1. **`IRobotBase`**: ciclo de control, parada y catálogo de capacidades.
 2. **`IDifferentialRobot`**: especialización para robots de **dos ruedas motrices** (comandos `(wl, wr)` y utilidades).
-3. **Base de plataforma** (p. ej. `WebotsBaseDifferentialRobot`): inicialización y utilidades de **una plataforma** concreta.
-4. **Clases concretas** (`RosbotRobot`, `EPuckRobot`): detalles del robot (motores, sensores, conversiones).
+3. **`WebotsDifferentialRobotWithLidarGpsCompass`**: integración con Webots y sensores comunes del curso.
+4. **Clases concretas** (`RosBot`, `EPuck`): motores y sensores específicos de cada modelo.
 
 **Regla de oro:** programa contra **interfaces**; cambia de robot sin tocar tu lógica de control.
 
 ---
 
+## 3) Sensores y capacidades no son lo mismo
 
-## 3) Inicio rápido (5 min)
+Los sensores describen el dispositivo físico. Las capacidades describen la
+información o actuación que puede utilizar un algoritmo.
 
-### La demo `_skeleton demo`: tu plantilla para nuevos proyectos
+| Sensores del robot | Capacidad resultante |
+|---|---|
+| GPS + brújula | `pose_2d` |
+| LiDAR | `range_scan` |
+| Motores diferenciales | `differential_drive` |
+| Encoders de rueda | `wheel_odometry` |
 
-La carpeta `webots_demos/_skeleton demo` es una **plantilla mínima y funcional** para crear tus propios experimentos o prácticas con robots diferenciales en Webots. Incluye:
+Puede consultarse un robot directamente:
+
+```python
+print(robot.get_sensor_types())
+print(robot.get_capabilities())
+```
+
+Los controladores publican su contrato mediante `required_capabilities`:
+
+```python
+print(Bug0RangeScanController.required_capabilities)
+```
+
+La compatibilidad se comprueba una sola vez, antes del bucle:
+
+```python
+robot = RosBot()
+controller = Bug0RangeScanController()
+controller.check_compatibility(robot)
+
+while robot.step() != -1:
+    # percepción, decisión y actuación
+    ...
+```
+
+Si falta una capacidad, la ejecución se detiene con un mensaje que identifica
+el controlador, el robot y las capacidades ausentes.
+
+---
+
+
+## 4) Inicio rápido (5 min)
+
+### La demo `_skeleton_demo`: tu plantilla para nuevos proyectos
+
+La carpeta `webots_demos/_skeleton_demo` es una **plantilla mínima y funcional** para crear tus propios experimentos o prácticas con robots diferenciales en Webots. Incluye:
 
 - Un mundo `.wbt` listo para usar (con EPuck y RosBot)
 - Controladores de ejemplo para ambos robots (`skeleton_controller.py`, `epuck_skeleton_controller.py`, `rosbot_skeleton_controller.py`)
 - Estructura de carpetas y archivos recomendada
 
 #### ¿Cómo se usa?
-1. **Copia la carpeta** `_skeleton demo` dentro de `webots_demos` y renómbrala según tu proyecto (por ejemplo, `mi_nueva_demo/`).
+1. **Copia la carpeta** `_skeleton_demo` dentro de `webots_demos` y renómbrala según tu proyecto (por ejemplo, `mi_nueva_demo/`).
 2. Renombra los controladores y el mundo si lo deseas.
 3. Modifica el código del controlador para implementar tu lógica, usando la jerarquía de robots (por ejemplo, `from robot_simur_uo.webots.epuck_robot import EPuck`).
 4. Abre el mundo en Webots y selecciona el controlador correspondiente para cada robot.
@@ -49,7 +91,4 @@ La carpeta `webots_demos/_skeleton demo` es una **plantilla mínima y funcional*
 - Facilita la integración con la jerarquía de robots y la reutilización de código.
 
 #### Integración en `webots_demos`
-La carpeta `_skeleton demo` está pensada para **no ser modificada directamente**. Siempre crea una copia antes de trabajar. Así, si necesitas empezar otro proyecto, tendrás siempre una plantilla limpia y actualizada.
-
----
-
+La carpeta `_skeleton_demo` está pensada para **no ser modificada directamente**. Siempre crea una copia antes de trabajar. Así, si necesitas empezar otro proyecto, tendrás siempre una plantilla limpia y actualizada.

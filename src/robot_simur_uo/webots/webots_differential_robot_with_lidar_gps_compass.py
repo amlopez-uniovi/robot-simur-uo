@@ -13,8 +13,9 @@ from ..utils.coordinates import RobotPose
 from ..utils.lidar_manager import LidarManager
 from ..utils.gps_manager import GpsManager
 from ..utils.compass_manager import CompassManager
+from ..capabilities import POSE_2D, RANGE_SCAN
 
-class WebotsDifferentialRobotLGC(IDifferentialRobot):
+class WebotsDifferentialRobotWithLidarGpsCompass(IDifferentialRobot):
     """
     Clase base para robots diferenciales en Webots con sensores LiDAR, GPS y brújula (Compass).
 
@@ -25,7 +26,20 @@ class WebotsDifferentialRobotLGC(IDifferentialRobot):
         self.robot = Robot() #Llamada a la API de Webots
         self.time_step = time_step
         self._init_common_components()
-        self._init_specific_components()    
+        self._init_specific_components()
+        self._declare_common_sensors_and_capabilities()
+
+    def _declare_common_sensors_and_capabilities(self):
+        """Declara solo los sensores que se han inicializado correctamente."""
+        if self.gps_manager is not None:
+            self.sensor_types.add("gps")
+        if self.compass_manager is not None:
+            self.sensor_types.add("compass")
+        if self.lidar_manager is not None:
+            self.sensor_types.add("lidar")
+            self.capabilities.add(RANGE_SCAN)
+        if self.gps_manager is not None and self.compass_manager is not None:
+            self.capabilities.add(POSE_2D)
  
     def cleanup(self):
         """Limpiar recursos al finalizar"""

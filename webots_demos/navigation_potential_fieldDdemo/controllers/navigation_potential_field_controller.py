@@ -5,7 +5,9 @@ Estructura unificada: inicialización, bucle principal, lectura de sensores y lo
 
 import math
 
-from robot_simur_uo.controllers.navigation_potential_field import NavigationPotentialFieldController
+from robot_simur_uo.controllers.potential_field_range_scan import (
+    PotentialFieldRangeScanController,
+)
 import numpy as np
 from robot_simur_uo.utils.coordinates import polar_to_cartesian, transform_points
 
@@ -23,8 +25,9 @@ def run_navigation_potential_field(RobotClass):
         >>> run_navigation_potential_field(EPuck)
     """
     robot = RobotClass()
-    controller = NavigationPotentialFieldController(linear_gain=1.0, steering_gain=2.0 , 
+    controller = PotentialFieldRangeScanController(linear_gain=1.0, steering_gain=2.0,
                                                    attraction_gain=1.0, repulsion_gain=2.0, repulsion_threshold=2)
+    controller.check_compatibility(robot)
     # Destino fijo (puedes parametrizarlo)
     target_x, target_y = 1.9, 0.0
     controller.set_target(target_x, target_y)

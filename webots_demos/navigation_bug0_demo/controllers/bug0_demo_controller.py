@@ -2,7 +2,7 @@
 Controlador base para la demo de navegación Bug0 (EPuck y RosBot)
 Estructura unificada: inicialización, bucle principal, sensores, control y logging
 """
-from robot_simur_uo.controllers.navigation_bug0 import Bug0NavigationController
+from robot_simur_uo.controllers.bug0_range_scan import Bug0RangeScanController
 import numpy as np
 
 def run_bug0_demo(RobotClass):
@@ -18,7 +18,8 @@ def run_bug0_demo(RobotClass):
         >>> run_bug0_demo(EPuck)
     """
     robot = RobotClass()
-    controller = Bug0NavigationController(linear_gain=1.0, steering_gain=4.0)
+    controller = Bug0RangeScanController(linear_gain=1.0, steering_gain=4.0)
+    controller.check_compatibility(robot)
     controller.set_target(1.0, 1, tol=0.1)
     iteration = 0
     print(f"Iniciando demo Bug0 para {RobotClass.__name__}...")

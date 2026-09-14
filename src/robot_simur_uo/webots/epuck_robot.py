@@ -9,6 +9,7 @@ import math
 import sys
 import os
 from typing import Tuple
+from ..capabilities import PROXIMITY_DISTANCES, RGB_IMAGE
 
 try:
     from controller import Robot
@@ -18,9 +19,11 @@ except ImportError:
         def __init__(self, *args, **kwargs):
             raise RuntimeError("El módulo `controller` solo está disponible en el entorno de Webots.")
 
-from .webots_base_differential_robot import WebotsDifferentialRobotLGC
+from .webots_differential_robot_with_lidar_gps_compass import (
+    WebotsDifferentialRobotWithLidarGpsCompass,
+)
 
-class EPuck(WebotsDifferentialRobotLGC):
+class EPuck(WebotsDifferentialRobotWithLidarGpsCompass):
     """
     Clase para encapsular la configuración y control del robot e-puck.
 
@@ -41,6 +44,8 @@ class EPuck(WebotsDifferentialRobotLGC):
         # Inicializar la jerarquía correctamente
         super().__init__(wheel_radius, wheel_base, time_step)
         self.MAX_VELOCITY = 6.28*0.99  # Velocidad máxima para motores e-puck
+        self.sensor_types.update({"distance_sensors", "rgb_camera"})
+        self.capabilities.update({PROXIMITY_DISTANCES, RGB_IMAGE})
     
     def _init_lidar_manager(self):
         """Inicializar LidarManager con auto-detección del dispositivo"""

@@ -6,4 +6,8 @@
 Welcome to robot-simur-uo's documentation!
 ==========================================
 
+.. toctree::
+   :maxdepth: 2
+
+   robot_simur_uo
 

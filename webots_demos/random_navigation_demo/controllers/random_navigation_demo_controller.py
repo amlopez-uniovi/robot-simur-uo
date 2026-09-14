@@ -25,6 +25,7 @@ def run_random_navigation_demo(RobotClass):
         steering_gain=2.5,
         goal_tolerance=0.1
     )
+    controller.check_compatibility(robot)
     iteration_count = 0
     # Bucle principal de control
     while robot.step() != -1:

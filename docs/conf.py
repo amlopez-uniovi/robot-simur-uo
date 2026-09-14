@@ -43,14 +43,15 @@ except FileNotFoundError:
 try:
     import sphinx
 
-    cmd_line = f"sphinx-apidoc --implicit-namespaces -f -o {output_dir} {module_dir}"
-
-    args = cmd_line.split(" ")
-    if tuple(sphinx.__version__.split(".")) >= ("1", "7"):
-        # This is a rudimentary parse_version to avoid external dependencies
-        args = args[1:]
-
-    apidoc.main(args)
+    # Pasar cada ruta como un argumento independiente. Construir una cadena y
+    # dividirla por espacios rompe las rutas del proyecto en Google Drive.
+    apidoc.main([
+        "--implicit-namespaces",
+        "-f",
+        "-o",
+        output_dir,
+        module_dir,
+    ])
 except Exception as e:
     print("Running `sphinx-apidoc` failed!\n{}".format(e))
 

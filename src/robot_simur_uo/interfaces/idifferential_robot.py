@@ -7,6 +7,7 @@ Define la interfaz y métodos comunes para robots diferenciales.
 from abc import abstractmethod
 from typing import Tuple
 from .irobot_base import IRobotBase
+from ..capabilities import DIFFERENTIAL_DRIVE
 
 
 class IDifferentialRobot(IRobotBase):
@@ -27,6 +28,7 @@ class IDifferentialRobot(IRobotBase):
         super().__init__()  # Inicializar IRobotBase
         self.wheel_radius = wheel_radius
         self.wheel_base = wheel_base
+        self.capabilities.add(DIFFERENTIAL_DRIVE)
         
     
         

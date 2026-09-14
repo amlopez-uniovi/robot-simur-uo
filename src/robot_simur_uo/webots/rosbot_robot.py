@@ -7,6 +7,13 @@ import math
 import sys
 import os
 from typing import Tuple
+from ..capabilities import (
+    DEPTH_IMAGE,
+    IMU_MEASUREMENTS,
+    PROXIMITY_DISTANCES,
+    RGB_IMAGE,
+    WHEEL_ODOMETRY,
+)
 
 try:
     from controller import Robot
@@ -17,14 +24,16 @@ except ImportError:
             raise RuntimeError("El módulo `controller` solo está disponible en el entorno de Webots.")
 
 
-from .webots_base_differential_robot import WebotsDifferentialRobotLGC
+from .webots_differential_robot_with_lidar_gps_compass import (
+    WebotsDifferentialRobotWithLidarGpsCompass,
+)
 from ..interfaces.idifferential_robot import IDifferentialRobot
 from ..utils.imu_manager import ImuManager
 from ..utils.rgb_camera_manager import RgbCameraManager
 from ..utils.depth_camera_manager import DepthCameraManager
 
 
-class RosBot(WebotsDifferentialRobotLGC):
+class RosBot(WebotsDifferentialRobotWithLidarGpsCompass):
     """
     Clase para encapsular la configuración y control del robot RosBot.
 
@@ -41,8 +50,19 @@ class RosBot(WebotsDifferentialRobotLGC):
         
         # Inicializar primero la interfaz diferencial con parámetros
         super().__init__(wheel_radius, wheel_base, time_step)
-        
         self.MAX_VELOCITY = 26*0.99
+        self.sensor_types.update(
+            {"distance_sensors", "wheel_encoders", "rgb_camera", "depth_camera", "imu"}
+        )
+        self.capabilities.update(
+            {
+                PROXIMITY_DISTANCES,
+                WHEEL_ODOMETRY,
+                RGB_IMAGE,
+                DEPTH_IMAGE,
+                IMU_MEASUREMENTS,
+            }
+        )
     
     def _init_lidar_manager(self):
         """Inicializar LidarManager con auto-detección del dispositivo"""

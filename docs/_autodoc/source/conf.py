@@ -26,7 +26,10 @@ import sys
 sys.path.insert(0, os.path.abspath(os.path.join('..', '..', '..', 'src')))
 
 templates_path = ['_templates']
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', 'api', '**/api', '**/_build', '**/api/*', '**/_build/*']
+exclude_patterns = [
+    '_build', 'Thumbs.db', '.DS_Store', 'modules.rst',
+    'api', '**/api', '**/_build', '**/api/*', '**/_build/*',
+]
 
 
 
@@ -34,4 +37,3 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', 'api', '**/api', '**/_bu
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
 html_theme = 'alabaster'
-html_static_path = ['_static']

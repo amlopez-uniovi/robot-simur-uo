@@ -6,11 +6,11 @@ Webots.
 
 ## Comprobaciones estáticas realizadas
 
-Fecha: 13 de septiembre de 2026.
+Fecha: 13–14 de septiembre de 2026.
 
 | Comprobación | Resultado |
 |---|---|
-| Compilación de los módulos Python de `src/` | Correcta |
+| Compilación de los módulos Python de `src/` | Correcta, repetida el 14 de septiembre tras introducir capacidades |
 | Compilación de los controladores Python | Correcta |
 | Correspondencia entre cada mundo y su controlador | Correcta tras reparar `RosBot skeleton world.wbt` |
 | Búsqueda de rutas `EXTERNPROTO` absolutas | Correcta tras sustituir tres rutas locales |
@@ -19,6 +19,9 @@ Fecha: 13 de septiembre de 2026.
 | Importación de `robot_simur_uo`, `EPuck` y `RosBot` | Correcta con el código fuente local |
 | Referencias Python a nombres no definidos | Ninguna detectada |
 | Métodos duplicados en los controladores | Eliminada la duplicación de `calculate_control_commands()` |
+| Importación de las clases renombradas | Correcta |
+| Contratos de los controladores | `NavigationController` exige pose y tracción; Bug0 y campos potenciales añaden barrido de distancias |
+| Error ante capacidades ausentes | Correcto y legible: identifica controlador, robot y capacidades que faltan |
 
 ## Entorno utilizado
 
