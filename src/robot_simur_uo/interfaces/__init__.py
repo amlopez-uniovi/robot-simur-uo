@@ -1,11 +1,9 @@
-"""
-Módulo de interfaces para robots.
+"""Interfaces de robot independientes del entorno de ejecución."""
 
-Incluye interfaces base, diferencial y Ackermann.
-"""
-
+from .irobot_base import IRobotBase
 from .idifferential_robot import IDifferentialRobot
 
 __all__ = [
-    'IDifferentialRobot',  # Interfaz para robots diferenciales
+    'IRobotBase',
+    'IDifferentialRobot',
 ]

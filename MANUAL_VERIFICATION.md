@@ -8,10 +8,14 @@ Webots.
 
 Fecha: 13–14 de septiembre de 2026.
 
+La simplificación posterior de controladores, robots y sensores conserva estas
+comprobaciones como historial. Los mundos de sensores deben ejecutarse de nuevo
+antes de entregar la versión simplificada al alumnado.
+
 | Comprobación | Resultado |
 |---|---|
-| Compilación de los módulos Python de `src/` | Correcta, repetida el 14 de septiembre tras introducir capacidades |
-| Compilación de los controladores Python | Correcta |
+| Compilación de los módulos Python de `src/` | Correcta, repetida el 14 de septiembre tras la simplificación |
+| Compilación de los controladores Python | Correcta tras simplificar las demos y sus archivos de entrada |
 | Correspondencia entre cada mundo y su controlador | Correcta tras reparar `RosBot skeleton world.wbt` |
 | Búsqueda de rutas `EXTERNPROTO` absolutas | Correcta tras sustituir tres rutas locales |
 | Correspondencia entre función importada y función ejecutada | Correcta tras reparar dos lanzadores de mapeado |
@@ -20,8 +24,11 @@ Fecha: 13–14 de septiembre de 2026.
 | Referencias Python a nombres no definidos | Ninguna detectada |
 | Métodos duplicados en los controladores | Eliminada la duplicación de `calculate_control_commands()` |
 | Importación de las clases renombradas | Correcta |
-| Contratos de los controladores | `NavigationController` exige pose y tracción; Bug0 y campos potenciales añaden barrido de distancias |
+| Contratos de los controladores | `NavigationController` exige pose y tracción; navegación reactiva y campos potenciales añaden barrido de distancias |
 | Error ante capacidades ausentes | Correcto y legible: identifica controlador, robot y capacidades que faltan |
+| Cálculo de los seis controladores | Comprobado manualmente con poses y barridos de distancia controlados |
+| Inicialización de e-puck y RosBot | Comprobada con dispositivos Webots simulados: sensores, motores, saturación, parada y disponibilidad tras el primer paso |
+| Documentación Sphinx de la API | Generada sin advertencias |
 
 ## Entorno utilizado
 
@@ -78,15 +85,14 @@ Mundo:
 webots_demos/sensor_test_demo/worlds/RosBot sensor test world.wbt
 ```
 
-- [x] Se inicializan GPS, brújula y LiDAR.
-- [x] Se inicializan acelerómetro, giróscopo y brújula de la IMU.
-- [x] Se leen los cuatro sensores de distancia.
-- [x] Se leen los cuatro encoders.
-- [x] Se obtiene una imagen RGB de 640 × 480.
-- [x] Se obtiene una imagen de profundidad de 640 × 480.
-- [x] Los motores izquierdos y derechos reciben velocidades opuestas durante el giro.
-- [x] El robot completa un giro de 362,2° y el controlador finaliza correctamente.
-- [x] `robot.log_devices()` no informa de atributos inexistentes.
+- [ ] Se inicializan GPS, brújula y LiDAR.
+- [ ] Se inicializan acelerómetro, giróscopo y brújula de la IMU.
+- [ ] Se leen los cuatro sensores de distancia.
+- [ ] Se leen los cuatro encoders.
+- [ ] Se obtiene una imagen RGB de 640 × 480.
+- [ ] Se obtiene una imagen de profundidad de 640 × 480.
+- [ ] El robot avanza, gira y se detiene.
+- [ ] La demo obtiene directamente las lecturas disponibles del robot.
 
 ### Sensores del e-puck
 
@@ -96,12 +102,11 @@ Mundo:
 webots_demos/sensor_test_demo/worlds/epuck sensor test world.wbt
 ```
 
-- [x] Se inicializan GPS, brújula y LiDAR.
-- [x] Se leen los ocho sensores de proximidad.
-- [x] Se obtiene una imagen RGB de 52 × 39.
-- [x] Los motores reciben velocidades opuestas durante el giro.
-- [x] El robot completa un giro de 361,3° y el controlador finaliza correctamente.
-- [x] La consola no muestra excepciones.
+- [ ] Se inicializan GPS, brújula y LiDAR.
+- [ ] Se leen los ocho sensores de proximidad.
+- [ ] Se obtiene una imagen RGB de 52 × 39.
+- [ ] El robot avanza, gira y se detiene.
+- [ ] La consola no muestra excepciones.
 
 ## Procedimiento común
 

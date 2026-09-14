@@ -18,7 +18,7 @@
 ## 2) Mapa mental de capas (sin repetir el UML)
 
 1. **`IRobotBase`**: pose, actuación, parada, capacidades y disponibilidad de datos.
-2. **`IDifferentialRobot`**: especialización para robots de **dos ruedas motrices** (comandos `(wl, wr)` y utilidades).
+2. **`IDifferentialRobot`**: especialización para robots de **tracción diferencial**. Convierte un comando de avance y giro en una velocidad para las ruedas de cada lado; sirve tanto para un e-puck de dos ruedas como para un RosBot de cuatro.
 3. **`WebotsDifferentialRobotWithLidarGpsCompass`**: integración con Webots, su método `step()` y los sensores comunes del curso.
 4. **Clases concretas** (`RosBot`, `EPuck`): motores y sensores específicos de cada modelo.
 
@@ -48,14 +48,14 @@ print(robot.get_capabilities())
 Los controladores publican su contrato mediante `required_capabilities`:
 
 ```python
-print(Bug0RangeScanController.required_capabilities)
+print(ReactiveNavigationRangeScanController.required_capabilities)
 ```
 
 La compatibilidad se comprueba una sola vez, antes del bucle:
 
 ```python
 robot = RosBot()
-controller = Bug0RangeScanController()
+controller = ReactiveNavigationRangeScanController()
 controller.check_compatibility(robot)
 
 while robot.step() != -1:
@@ -84,8 +84,8 @@ avanza la simulación. El código de entrada conecta ambos elementos:
 ```python
 while robot.step() != -1:                    # solo Webots
     if robot.is_ready(controller.required_capabilities):
-        command = controller.update(robot)   # común a Webots y ROS 2
-        robot.set_drive_command(*command)    # común a Webots y ROS 2
+        linear_speed, angular_speed = controller.update(robot)
+        robot.set_drive_command(linear_speed, angular_speed)
 ```
 
 Cuando se incorpore ROS 2, los callbacks almacenarán las últimas lecturas y un

@@ -10,4 +10,3 @@ Welcome to robot-simur-uo's documentation!
    :maxdepth: 2
 
    robot_simur_uo
-

@@ -17,7 +17,7 @@ documentación, contiene el diagrama completo y actualizado.
 `IRobotBase` contiene únicamente operaciones que tienen sentido tanto en un
 simulador como en un robot físico:
 
-- `get_pose()` y `set_pose()` para la pose;
+- `get_pose()` para conocer la pose;
 - `set_drive_command()` y `stop()` para actuar;
 - `get_capabilities()` y `require_capabilities()` para comprobar compatibilidad;
 - `is_ready()` para saber si ya existen datos válidos.
@@ -55,6 +55,7 @@ puede invocar desde diferentes entornos.
 ```python
 robot = RosBot()
 controller = NavigationController()
+controller.set_target(1.0, 0.0)
 
 controller.check_compatibility(robot)
 

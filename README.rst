@@ -18,7 +18,7 @@ robot-simur-uo
 
 .. warning::
 
-   **ESTABILIZACIÓN DOCENTE EN CURSO.** Esta rama parte de la API original y
+   **ESTABILIZACIÓN DOCENTE EN CURSO.** Esta rama conserva una API directa y
    evita la refactorización experimental. Todavía no debe entregarse al
    alumnado hasta completar la verificación indicada en ``STABILIZATION.md``.
 
@@ -33,10 +33,10 @@ Descripción
 
 Proporciona:
 
-- **Controladores** de navegación (Bug0, lookahead, campos potenciales, random, waypoints)
+- **Controladores** de navegación (reactiva, look-ahead, campos potenciales, aleatoria y por waypoints)
 - **Interfaces de robot** (base y diferencial)
 - **Adaptadores Webots** (e-puck, RosBot)
-- **Utilidades**: sensores, mapas de ocupación, coordenadas, waypoints, visualización ASCII
+- **Utilidades**: coordenadas, LiDAR y mapas de ocupación
 
 Los robots declaran por separado sus sensores físicos y sus capacidades
 funcionales. Los controladores indican las capacidades que requieren y

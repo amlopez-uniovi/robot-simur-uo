@@ -27,11 +27,3 @@ robot\_simur\_uo.capabilities module
 .. automodule:: robot_simur_uo.capabilities
    :members:
    :undoc-members:
-
-robot\_simur\_uo.skeleton module
---------------------------------
-
-.. automodule:: robot_simur_uo.skeleton
-   :members:
-   :show-inheritance:
-   :undoc-members:

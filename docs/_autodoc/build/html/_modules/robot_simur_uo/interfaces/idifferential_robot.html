@@ -30,96 +30,46 @@
           <div class="body" role="main">
             
   <h1>Source code for robot_simur_uo.interfaces.idifferential_robot</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">Interfaz específica para robots de tracción diferencial.</span>
-
-<span class="sd">Define la interfaz y métodos comunes para robots diferenciales.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">&quot;&quot;&quot;Interfaz para robots con tracción diferencial.&quot;&quot;&quot;</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">abstractmethod</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..capabilities</span><span class="w"> </span><span class="kn">import</span> <span class="n">DIFFERENTIAL_DRIVE</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.irobot_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">IRobotBase</span>
 
 
 <div class="viewcode-block" id="IDifferentialRobot">
-<a class="viewcode-back" href="../../../robot_simur_uo.interfaces.html#robot_simur_uo.interfaces.IDifferentialRobot">[docs]</a>
+<a class="viewcode-back" href="../../../robot_simur_uo.interfaces.html#robot_simur_uo.IDifferentialRobot">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IDifferentialRobot</span><span class="p">(</span><span class="n">IRobotBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Interfaz específica para robots de tracción diferencial.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convierte un comando ``(velocidad, giro)`` en velocidades de ruedas.&quot;&quot;&quot;</span>
 
-<span class="sd">    Los robots diferenciales usan la interfaz estándar:</span>
-<span class="sd">        - set_drive_command(drive_speed, steering_speed) - Comando unificado principal</span>
-<span class="sd">        - set_forward_speed() / get_forward_speed() - Velocidad lineal (mantiene velocidad de dirección)</span>
-<span class="sd">        - set_steering_speed() / get_steering_speed() - Velocidad de dirección (mantiene velocidad lineal)</span>
-
-<span class="sd">    La implementación convierte internamente estas a velocidades de motores.</span>
-
-<span class="sd">    Métodos adicionales para acceso directo a motores (opcional).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wheel_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0205</span><span class="p">,</span> <span class="n">wheel_base</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.117</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Inicializa el robot diferencial con estado de motores y parámetros físicos.</span>
-<span class="sd">        </span>
-<span class="sd">        Args:</span>
-<span class="sd">            wheel_radius: Radio de la rueda (metros)</span>
-<span class="sd">            wheel_base: Distancia entre ruedas (metros)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>  <span class="c1"># Inicializar IRobotBase (pose y estado básico)</span>
-        <span class="c1"># Parámetros físicos comunes</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wheel_radius</span><span class="p">,</span> <span class="n">wheel_base</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">wheel_radius</span> <span class="o">=</span> <span class="n">wheel_radius</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">wheel_base</span> <span class="o">=</span> <span class="n">wheel_base</span>
-    
-    <span class="c1"># Métodos auxiliares para acceso directo a motores</span>
-<div class="viewcode-block" id="IDifferentialRobot.set_motor_velocities">
-<a class="viewcode-back" href="../../../robot_simur_uo.interfaces.html#robot_simur_uo.interfaces.IDifferentialRobot.set_motor_velocities">[docs]</a>
+        <span class="bp">self</span><span class="o">.</span><span class="n">capabilities</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">DIFFERENTIAL_DRIVE</span><span class="p">)</span>
+
+<div class="viewcode-block" id="IDifferentialRobot.set_differential_motor_velocities">
+<a class="viewcode-back" href="../../../robot_simur_uo.interfaces.html#robot_simur_uo.IDifferentialRobot.set_differential_motor_velocities">[docs]</a>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">set_motor_velocities</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">left_speed</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">right_speed</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Método abstracto: debe ser implementado por cada robot concreto para aplicar físicamente las velocidades a los motores.</span>
-<span class="sd">        Args:</span>
-<span class="sd">            left_speed: Velocidad del motor izquierdo (rad/s)</span>
-<span class="sd">            right_speed: Velocidad del motor derecho (rad/s)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_differential_motor_velocities</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">left_speed</span><span class="p">,</span> <span class="n">right_speed</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Aplica las velocidades angulares de las ruedas.&quot;&quot;&quot;</span>
         <span class="k">pass</span></div>
 
 
-    
-    <span class="c1"># Métodos de la interfaz (sobrescriben IRobotBase con conversiones)</span>
 <div class="viewcode-block" id="IDifferentialRobot.set_drive_command">
-<a class="viewcode-back" href="../../../robot_simur_uo.interfaces.html#robot_simur_uo.interfaces.IDifferentialRobot.set_drive_command">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">set_drive_command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">forward_speed</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">steering_speed</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Establece velocidad de avance y dirección simultáneamente (interfaz principal).</span>
-<span class="sd">        Convierte a velocidades diferenciales optimizadas.</span>
-<span class="sd">        </span>
-<span class="sd">        Args:</span>
-<span class="sd">            forward_speed: Velocidad lineal en m/s</span>
-<span class="sd">            steering_speed: Velocidad de dirección en rad/s</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Convertir velocidad lineal a velocidad angular de ruedas</span>
-        <span class="n">angular_speed</span> <span class="o">=</span> <span class="n">forward_speed</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">wheel_radius</span>
-        <span class="c1"># Calcular diferencia de velocidades basada en la velocidad de dirección</span>
-        <span class="c1"># Para robots diferenciales: omega = (v_derecha - v_izquierda) / wheel_base</span>
-        <span class="c1"># Por lo tanto: v_diferencial = steering_speed * wheel_base / 2</span>
-        <span class="n">differential_velocity</span> <span class="o">=</span> <span class="n">steering_speed</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">wheel_base</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">wheel_radius</span><span class="p">)</span>
-        <span class="c1"># Calcular velocidades de cada rueda</span>
-        <span class="n">left_speed</span> <span class="o">=</span> <span class="n">angular_speed</span> <span class="o">-</span> <span class="n">differential_velocity</span>
-        <span class="n">right_speed</span> <span class="o">=</span> <span class="n">angular_speed</span> <span class="o">+</span> <span class="n">differential_velocity</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">set_motor_velocities</span><span class="p">(</span><span class="n">left_speed</span><span class="p">,</span> <span class="n">right_speed</span><span class="p">)</span></div>
+<a class="viewcode-back" href="../../../robot_simur_uo.interfaces.html#robot_simur_uo.IDifferentialRobot.set_drive_command">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_drive_command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">forward_speed</span><span class="p">,</span> <span class="n">steering_speed</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convierte velocidad lineal y angular en velocidades de ruedas.&quot;&quot;&quot;</span>
+        <span class="n">wheel_speed</span> <span class="o">=</span> <span class="n">forward_speed</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">wheel_radius</span>
+        <span class="n">turn_difference</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">steering_speed</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">wheel_base</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">wheel_radius</span><span class="p">)</span>
+        <span class="p">)</span>
 
-        <span class="c1"># NO almacenar forward_speed y steering_speed redundantemente</span>
-        <span class="c1"># Se calculan cuando se necesiten usando get_forward_speed() y get_steering_speed()</span>
+        <span class="n">left_speed</span> <span class="o">=</span> <span class="n">wheel_speed</span> <span class="o">-</span> <span class="n">turn_difference</span>
+        <span class="n">right_speed</span> <span class="o">=</span> <span class="n">wheel_speed</span> <span class="o">+</span> <span class="n">turn_difference</span>
 
-
-    
-    
-<div class="viewcode-block" id="IDifferentialRobot.stop">
-<a class="viewcode-back" href="../../../robot_simur_uo.interfaces.html#robot_simur_uo.interfaces.IDifferentialRobot.stop">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Detiene el robot (sobrescribe para incluir motores específicos).&quot;&quot;&quot;</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>  <span class="c1"># Llama a IRobotBase.stop()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">set_motor_velocities</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_differential_motor_velocities</span><span class="p">(</span><span class="n">left_speed</span><span class="p">,</span> <span class="n">right_speed</span><span class="p">)</span></div>
 </div>
 
 </pre></div>
@@ -140,9 +90,8 @@
 
 
 <h3>Navigation</h3>
-<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../modules.html">robot_simur_uo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../robot_simur_uo.html">robot_simur_uo</a></li>
 </ul>
 
 <div class="relations">

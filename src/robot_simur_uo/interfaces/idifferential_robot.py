@@ -1,77 +1,33 @@
-"""
-Interfaz específica para robots de tracción diferencial.
-
-Define la interfaz y métodos comunes para robots diferenciales.
-"""
+"""Interfaz para robots con tracción diferencial."""
 
 from abc import abstractmethod
-from typing import Tuple
-from .irobot_base import IRobotBase
+
 from ..capabilities import DIFFERENTIAL_DRIVE
+from .irobot_base import IRobotBase
 
 
 class IDifferentialRobot(IRobotBase):
-    """
-    Interfaz específica para robots de tracción diferencial.
+    """Convierte un comando ``(velocidad, giro)`` en velocidades de ruedas."""
 
-    Los robots diferenciales usan la interfaz estándar:
-        - set_drive_command(drive_speed, steering_speed) - Comando unificado principal
-        - set_forward_speed() / get_forward_speed() - Velocidad lineal (mantiene velocidad de dirección)
-        - set_steering_speed() / get_steering_speed() - Velocidad de dirección (mantiene velocidad lineal)
-
-    La implementación convierte internamente estas a velocidades de motores.
-
-    Métodos adicionales para acceso directo a motores (opcional).
-    """
-    
-    def __init__(self, wheel_radius: float, wheel_base: float):
-        super().__init__()  # Inicializar IRobotBase
+    def __init__(self, wheel_radius, wheel_base):
+        super().__init__()
         self.wheel_radius = wheel_radius
         self.wheel_base = wheel_base
         self.capabilities.add(DIFFERENTIAL_DRIVE)
-        
-    
-        
-    # Métodos auxiliares para acceso directo a motores
+
     @abstractmethod
-    def set_differential_motor_velocities(self, left_speed: float, right_speed: float) -> None:
-        """
-        Método abstracto: debe ser implementado por cada robot concreto para aplicar físicamente las velocidades a los motores.
-        Args:
-            left_speed: Velocidad del motor izquierdo (rad/s)
-            right_speed: Velocidad del motor derecho (rad/s)
-        """
-        
-        self.left_motor_speed = left_speed  # Velocidad actual del motor izquierdo (rad/s)
-        self.right_motor_speed = right_speed  # Velocidad actual del motor derecho (rad/s
+    def set_differential_motor_velocities(self, left_speed, right_speed):
+        """Aplica las velocidades angulares de las ruedas."""
+        pass
 
-    
-    # Métodos de la interfaz (sobrescriben IRobotBase con conversiones)
-    def set_drive_command(self, forward_speed: float, steering_speed: float) -> None:
-        """
-        Establece velocidad de avance y dirección simultáneamente (interfaz principal).
-        Convierte a velocidades diferenciales optimizadas.
-        
-        Args:
-            forward_speed: Velocidad lineal en m/s
-            steering_speed: Velocidad de dirección en rad/s
-        """
-        
-        super().set_drive_command(forward_speed, steering_speed)  # Llama a IRobotBase.set_drive_command()
-        
-        # Convertir velocidad lineal a velocidad angular de ruedas
-        angular_speed = forward_speed / self.wheel_radius
-        # Calcular diferencia de velocidades basada en la velocidad de dirección
-        # Para robots diferenciales: omega = (v_derecha - v_izquierda) / wheel_base
-        # Por lo tanto: v_diferencial = steering_speed * wheel_base / 2
-        differential_velocity = steering_speed * self.wheel_base / (2.0 * self.wheel_radius)
-        
-        # Calcular velocidades de cada rueda
-        left_speed = angular_speed - differential_velocity
-        right_speed = angular_speed + differential_velocity
+    def set_drive_command(self, forward_speed, steering_speed):
+        """Convierte velocidad lineal y angular en velocidades de ruedas."""
+        wheel_speed = forward_speed / self.wheel_radius
+        turn_difference = (
+            steering_speed * self.wheel_base / (2.0 * self.wheel_radius)
+        )
+
+        left_speed = wheel_speed - turn_difference
+        right_speed = wheel_speed + turn_difference
+
         self.set_differential_motor_velocities(left_speed, right_speed)
-
-    def stop(self) -> None:
-        """Detiene el robot (sobrescribe para incluir motores específicos)."""
-        super().stop()  # Llama a IRobotBase.stop()
-        self.set_differential_motor_velocities(0.0, 0.0)

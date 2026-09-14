@@ -1,7 +1,8 @@
-robot\_simur\_uo package
-========================
+robot_simur_uo
+==============
 
 .. automodule:: robot_simur_uo
+   :no-index:
    :members:
    :show-inheritance:
    :undoc-members:
@@ -20,10 +21,9 @@ Subpackages
 Submodules
 ----------
 
-robot\_simur\_uo.skeleton module
---------------------------------
+robot\_simur\_uo.capabilities module
+-------------------------------------
 
-.. automodule:: robot_simur_uo.skeleton
+.. automodule:: robot_simur_uo.capabilities
    :members:
-   :show-inheritance:
    :undoc-members:

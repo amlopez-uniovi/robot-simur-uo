@@ -18,10 +18,10 @@ robot\_simur\_uo.controllers.navigation module
    :show-inheritance:
    :undoc-members:
 
-robot\_simur\_uo.controllers.bug0\_range\_scan module
-------------------------------------------------------
+robot\_simur\_uo.controllers.reactive\_navigation\_range\_scan module
+-----------------------------------------------------------------------
 
-.. automodule:: robot_simur_uo.controllers.bug0_range_scan
+.. automodule:: robot_simur_uo.controllers.reactive_navigation_range_scan
    :members:
    :show-inheritance:
    :undoc-members:

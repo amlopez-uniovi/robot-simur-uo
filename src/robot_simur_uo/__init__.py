@@ -1,29 +1,38 @@
-import sys
+"""Herramientas docentes para controlar robots móviles."""
 
-if sys.version_info[:2] >= (3, 8):
-    # TODO: Import directly (no need for conditional) when `python_requires = >= 3.8`
-    from importlib.metadata import PackageNotFoundError, version  # pragma: no cover
-else:
-    from importlib_metadata import PackageNotFoundError, version  # pragma: no cover
+from importlib.metadata import PackageNotFoundError, version
+
+from .controllers import (
+    NavigationController,
+    NavigationLookAhead,
+    PotentialFieldRangeScanController,
+    RandomNavigationController,
+    ReactiveNavigationRangeScanController,
+    WaypointNavigationController,
+)
+from .interfaces import IDifferentialRobot, IRobotBase
+from .utils import LidarManager, RobotPose, polar_to_cartesian, transform_points
+from .webots import EPuck, RosBot, WebotsDifferentialRobotWithLidarGpsCompass
 
 try:
-    # Change here if project is renamed and does not equal the package name
-    dist_name = "robot-simur-uo"
-    __version__ = version(dist_name)
-except PackageNotFoundError:  # pragma: no cover
+    __version__ = version("robot-simur-uo")
+except PackageNotFoundError:
     __version__ = "unknown"
-finally:
-    del version, PackageNotFoundError
-
-from .controllers import *
-from .utils import *
-from .utils import transform_points, polar_to_cartesian
-from .webots import *
-from .interfaces import *
 
 __all__ = [
-    "controllers",
-    "utils",
-    "webots", 
-    "interfaces"
+    "EPuck",
+    "IDifferentialRobot",
+    "IRobotBase",
+    "LidarManager",
+    "NavigationController",
+    "NavigationLookAhead",
+    "PotentialFieldRangeScanController",
+    "RandomNavigationController",
+    "ReactiveNavigationRangeScanController",
+    "RobotPose",
+    "RosBot",
+    "WaypointNavigationController",
+    "WebotsDifferentialRobotWithLidarGpsCompass",
+    "polar_to_cartesian",
+    "transform_points",
 ]

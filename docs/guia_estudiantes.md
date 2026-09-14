@@ -8,10 +8,10 @@
 
 **robot-simur-uo** es una librería Python para **simulación y control de robots** en el contexto docente de la Universidad de Oviedo. Proporciona:
 
-- **Controladores** de navegación (Bug0, lookahead, campos potenciales, random, waypoints).
+- **Controladores** de navegación (reactiva, look-ahead, campos potenciales, aleatoria y por waypoints).
 - **Interfaces de robot** (base y diferencial).
 - **Adaptadores Webots** (e-puck, RosBot).
-- **Utilidades**: sensores, mapas de ocupación, coordenadas, waypoints, visualización ASCII.
+- **Utilidades**: coordenadas, LiDAR y mapas de ocupación.
 
 Objetivo: que el alumnado pueda **experimentar rápido** con robots simulados y luego **profundizar** en el código.
 
@@ -63,9 +63,9 @@ print(robot.get_capabilities())
 Cada controlador declara la información y actuación que necesita:
 
 ```python
-from robot_simur_uo.controllers import Bug0RangeScanController
+from robot_simur_uo.controllers import ReactiveNavigationRangeScanController
 
-controller = Bug0RangeScanController()
+controller = ReactiveNavigationRangeScanController()
 print(controller.required_capabilities)
 ```
 

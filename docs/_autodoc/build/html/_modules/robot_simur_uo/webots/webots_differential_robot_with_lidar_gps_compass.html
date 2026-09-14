@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass &#8212; robot-simur-uo 1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/alabaster.css?v=12dfc556" />
+    <script src="../../../_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+
+  <link rel="stylesheet" href="../../../_static/custom.css" type="text/css" />
+
+
+
+
+
+  </head><body>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+
+
+          <div class="body" role="main">
+
+  <h1>Source code for robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Base Webots para los robots diferenciales utilizados en el curso.&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..capabilities</span><span class="w"> </span><span class="kn">import</span> <span class="n">POSE_2D</span><span class="p">,</span> <span class="n">RANGE_SCAN</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..interfaces.idifferential_robot</span><span class="w"> </span><span class="kn">import</span> <span class="n">IDifferentialRobot</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..utils.coordinates</span><span class="w"> </span><span class="kn">import</span> <span class="n">RobotPose</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..utils.lidar_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">LidarManager</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">controller</span><span class="w"> </span><span class="kn">import</span> <span class="n">Robot</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+<div class="viewcode-block" id="Robot">
+<a class="viewcode-back" href="../../../robot_simur_uo.webots.html#robot_simur_uo.Robot">[docs]</a>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Robot</span><span class="p">:</span>
+        <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;El módulo controller solo está disponible dentro de Webots.&quot;</span>
+            <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="WebotsDifferentialRobotWithLidarGpsCompass">
+<a class="viewcode-back" href="../../../robot_simur_uo.webots.html#robot_simur_uo.WebotsDifferentialRobotWithLidarGpsCompass">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">WebotsDifferentialRobotWithLidarGpsCompass</span><span class="p">(</span><span class="n">IDifferentialRobot</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Robot diferencial Webots con GPS, brújula y LiDAR.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wheel_radius</span><span class="p">,</span> <span class="n">wheel_base</span><span class="p">,</span> <span class="n">time_step</span><span class="o">=</span><span class="mi">64</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">wheel_radius</span><span class="p">,</span> <span class="n">wheel_base</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">robot</span> <span class="o">=</span> <span class="n">Robot</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">time_step</span> <span class="o">=</span> <span class="n">time_step</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_has_completed_step</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_init_common_sensors</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_init_specific_components</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_declare_common_capabilities</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_find_device</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">possible_names</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Devuelve el primer dispositivo presente en Webots.&quot;&quot;&quot;</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">possible_names</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">device</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">robot</span><span class="o">.</span><span class="n">getDevice</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">device</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">device</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="k">pass</span>
+
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_init_common_sensors</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gps</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_device</span><span class="p">([</span><span class="s2">&quot;gps&quot;</span><span class="p">,</span> <span class="s2">&quot;GPS&quot;</span><span class="p">,</span> <span class="s2">&quot;Gps&quot;</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">compass</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_device</span><span class="p">([</span><span class="s2">&quot;compass&quot;</span><span class="p">,</span> <span class="s2">&quot;Compass&quot;</span><span class="p">,</span> <span class="s2">&quot;COMPASS&quot;</span><span class="p">])</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">gps</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">gps</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">time_step</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">compass</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">compass</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">time_step</span><span class="p">)</span>
+
+        <span class="n">lidar_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;laser&quot;</span><span class="p">,</span> <span class="s2">&quot;lidar&quot;</span><span class="p">,</span> <span class="s2">&quot;Lidar&quot;</span><span class="p">,</span> <span class="s2">&quot;LIDAR&quot;</span><span class="p">]</span>
+        <span class="n">lidar_name</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">lidar_names</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_device</span><span class="p">([</span><span class="n">name</span><span class="p">])</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">lidar_name</span> <span class="o">=</span> <span class="n">name</span>
+                <span class="k">break</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">lidar_manager</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">lidar_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">lidar_manager</span> <span class="o">=</span> <span class="n">LidarManager</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">robot</span><span class="p">,</span>
+                <span class="n">lidar_name</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">time_step</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">lidar_manager</span><span class="o">.</span><span class="n">set_sweep_range</span><span class="p">((</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_init_specific_components</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_declare_common_capabilities</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">gps</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sensor_types</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;gps&quot;</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">compass</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sensor_types</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;compass&quot;</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">lidar_manager</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sensor_types</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;lidar&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">capabilities</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">RANGE_SCAN</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">gps</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">compass</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">capabilities</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">POSE_2D</span><span class="p">)</span>
+
+<div class="viewcode-block" id="WebotsDifferentialRobotWithLidarGpsCompass.get_gps_position">
+<a class="viewcode-back" href="../../../robot_simur_uo.webots.html#robot_simur_uo.WebotsDifferentialRobotWithLidarGpsCompass.get_gps_position">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_gps_position</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Devuelve la posición ``[x, y, z]`` del GPS.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">gps</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;El robot no dispone de GPS&quot;</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">gps</span><span class="o">.</span><span class="n">getValues</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="WebotsDifferentialRobotWithLidarGpsCompass.get_compass_orientation">
+<a class="viewcode-back" href="../../../robot_simur_uo.webots.html#robot_simur_uo.WebotsDifferentialRobotWithLidarGpsCompass.get_compass_orientation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_compass_orientation</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Devuelve el vector de brújula y la orientación en radianes.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">compass</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;El robot no dispone de brújula&quot;</span><span class="p">)</span>
+
+        <span class="n">direction</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compass</span><span class="o">.</span><span class="n">getValues</span><span class="p">()</span>
+        <span class="n">angle</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">direction</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">direction</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">direction</span><span class="p">,</span> <span class="n">angle</span></div>
+
+
+<div class="viewcode-block" id="WebotsDifferentialRobotWithLidarGpsCompass.get_pose">
+<a class="viewcode-back" href="../../../robot_simur_uo.webots.html#robot_simur_uo.WebotsDifferentialRobotWithLidarGpsCompass.get_pose">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_pose</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calcula la pose 2D a partir del GPS y la brújula.&quot;&quot;&quot;</span>
+        <span class="n">position</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_gps_position</span><span class="p">()</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">angle</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_compass_orientation</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">RobotPose</span><span class="p">(</span><span class="n">position</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">position</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">angle</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="WebotsDifferentialRobotWithLidarGpsCompass.get_range_scan">
+<a class="viewcode-back" href="../../../robot_simur_uo.webots.html#robot_simur_uo.WebotsDifferentialRobotWithLidarGpsCompass.get_range_scan">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_range_scan</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Devuelve pares ``(distancia, ángulo)`` del LiDAR.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">lidar_manager</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;El robot no dispone de LiDAR&quot;</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">lidar_manager</span><span class="o">.</span><span class="n">get_raw_data_with_angles</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="WebotsDifferentialRobotWithLidarGpsCompass.get_lidar_manager">
+<a class="viewcode-back" href="../../../robot_simur_uo.webots.html#robot_simur_uo.WebotsDifferentialRobotWithLidarGpsCompass.get_lidar_manager">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_lidar_manager</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Devuelve el gestor LiDAR para las prácticas de mapeo.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">lidar_manager</span></div>
+
+
+<div class="viewcode-block" id="WebotsDifferentialRobotWithLidarGpsCompass.is_ready">
+<a class="viewcode-back" href="../../../robot_simur_uo.webots.html#robot_simur_uo.WebotsDifferentialRobotWithLidarGpsCompass.is_ready">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_ready</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">required_capabilities</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Espera al primer paso antes de permitir lecturas.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_completed_step</span> <span class="ow">and</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">is_ready</span><span class="p">(</span><span class="n">required_capabilities</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="WebotsDifferentialRobotWithLidarGpsCompass.step">
+<a class="viewcode-back" href="../../../robot_simur_uo.webots.html#robot_simur_uo.WebotsDifferentialRobotWithLidarGpsCompass.step">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time_step</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Avanza Webots un paso. No forma parte de ``IRobotBase``.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">time_step</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">time_step</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_step</span>
+
+        <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">robot</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">time_step</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">result</span> <span class="o">!=</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_has_completed_step</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">return</span> <span class="n">result</span></div>
+</div>
+
+</pre></div>
+
+          </div>
+
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../../index.html">robot-simur-uo</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../robot_simur_uo.html">robot_simur_uo</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../../index.html">Documentation overview</a><ul>
+  <li><a href="../../index.html">Module code</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, amlopez-uniovi.
+
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+
+    </div>
+
+
+
+
+  </body>
+</html>

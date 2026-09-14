@@ -2,8 +2,8 @@
 
 ## Objetivo
 
-Preparar una versión fiable para la asignatura manteniendo la API original y
-su forma directa de programar:
+Preparar una versión fiable para la asignatura con una API pequeña y una forma
+directa de programar:
 
 ```python
 robot = RosBot()
@@ -24,8 +24,7 @@ modificar las demos antes de estudiar patrones arquitectónicos.
   comprobar la compatibilidad de los controladores.
 - No se exigirán observaciones tipadas, proveedores de pose ni árboles de
   transformaciones.
-- No se reorganizará todo el paquete en una única modificación.
-- No se eliminará una API pública sin disponer de una transición sencilla.
+- No se añadirán capas o abstracciones que no se utilicen en las prácticas.
 
 La propuesta experimental que exploraba esas ideas se descartó. Esta rama no
 depende de ella ni pretende recuperarla durante la estabilización docente.
@@ -66,7 +65,7 @@ depende de ella ni pretende recuperarla durante la estabilización docente.
 - comprobar manualmente conversiones de coordenadas y poses;
 - comprobar la conversión de velocidad lineal y angular a velocidades de rueda;
 - revisar saturaciones y casos límite;
-- revisar mapas y waypoints sin cambiar sus interfaces.
+- revisar los mapas y representar los waypoints mediante listas sencillas.
 
 ### 3. Robots y sensores
 

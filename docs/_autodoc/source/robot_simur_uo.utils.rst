@@ -10,14 +10,6 @@ Utilidades
 Submodules
 ----------
 
-robot\_simur\_uo.utils.compass\_manager module
-----------------------------------------------
-
-.. automodule:: robot_simur_uo.utils.compass_manager
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
 robot\_simur\_uo.utils.coordinates module
 -----------------------------------------
 
@@ -26,26 +18,10 @@ robot\_simur\_uo.utils.coordinates module
    :show-inheritance:
    :undoc-members:
 
-robot\_simur\_uo.utils.gps\_manager module
-------------------------------------------
-
-.. automodule:: robot_simur_uo.utils.gps_manager
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
 robot\_simur\_uo.utils.grid\_map module
 ---------------------------------------
 
 .. automodule:: robot_simur_uo.utils.grid_map
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
-robot\_simur\_uo.utils.imu\_manager module
-------------------------------------------
-
-.. automodule:: robot_simur_uo.utils.imu_manager
    :members:
    :show-inheritance:
    :undoc-members:
@@ -70,14 +46,6 @@ robot\_simur\_uo.utils.probabilistic\_logodds\_grid\_map module
 ---------------------------------------------------------------
 
 .. automodule:: robot_simur_uo.utils.probabilistic_logodds_grid_map
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
-robot\_simur\_uo.utils.waypoints module
----------------------------------------
-
-.. automodule:: robot_simur_uo.utils.waypoints
    :members:
    :show-inheritance:
    :undoc-members:

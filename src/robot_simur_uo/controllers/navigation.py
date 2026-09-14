@@ -1,178 +1,75 @@
-"""
-Controlador de navegación básica para robots.
-
-Ejemplo:
-    >>> ctrl = NavigationController()
-    >>> ctrl.set_target(1.0, 2.0)
-    >>> v, w = ctrl.calculate_control_commands(0, 0, 0)
-    >>> print(v, w)
-"""
+"""Controlador proporcional para dirigir un robot hacia un punto."""
 
 import math
-from typing import Tuple, Optional
+
 from ..capabilities import DIFFERENTIAL_DRIVE, POSE_2D
 
 
 class NavigationController:
-    """Controlador para navegación básica de robots."""
+    """Calcula velocidades para avanzar hacia un objetivo ``(x, y)``."""
 
     required_capabilities = frozenset({DIFFERENTIAL_DRIVE, POSE_2D})
-    
-    def __init__(self, linear_gain: float = 2.0, steering_gain: float = 2.0):
-        """
-        Inicializa el controlador de navegación.
-        
-        Args:
-            linear_gain: Ganancia lineal para velocidad
-            steering_gain: Ganancia angular para velocidad
-        """
-        self.target_x: Optional[float] = None
-        self.target_y: Optional[float] = None
-        self.linear_gain = linear_gain  # Ganancia lineal para velocidad
-        self.steering_gain = steering_gain  # Ganancia angular para velocidad
 
-    def check_compatibility(self, robot) -> None:
-        """Comprueba al arrancar que el robot ofrece lo que necesita el controlador."""
+    def __init__(self, linear_gain=2.0, steering_gain=2.0):
+        self.linear_gain = linear_gain
+        self.steering_gain = steering_gain
+        self.target_x = None
+        self.target_y = None
+        self.tolerance = 0.1
+
+    def check_compatibility(self, robot):
+        """Comprueba que el robot tiene las capacidades necesarias."""
         robot.require_capabilities(
             self.required_capabilities,
             consumer_name=type(self).__name__,
         )
 
-    def update(self, robot) -> Tuple[float, float]:
-        """Lee el robot y calcula los comandos de un ciclo de control.
-
-        El método no avanza el simulador ni aplica los comandos. Así puede
-        invocarse igual desde el bucle de Webots o desde un temporizador ROS 2.
-
-        Args:
-            robot: Robot compatible que proporciona ``get_pose()``.
-
-        Returns:
-            Tupla ``(velocidad_lineal, velocidad_angular)``.
-        """
-        pose = robot.get_pose()
-        return self.calculate_control_commands(pose.x, pose.y, pose.theta)
-        
-    def set_target(self, x: float, y: float, tol: float = 0.1):
-        """
-        Establece el objetivo de navegación.
-        
-        Args:
-            x: Coordenada X del objetivo
-            y: Coordenada Y del objetivo
-        """
+    def set_target(self, x, y, tol=0.1):
+        """Establece el objetivo y la tolerancia en metros."""
         self.target_x = x
         self.target_y = y
         self.tolerance = tol
-    
-    def calculate_direction_to_target(self, current_x: float, current_y: float, 
-                                    current_angle: float) -> Tuple[float, float]:
-        """
-        Calcula la dirección hacia el objetivo.
-        
-        Args:
-            current_x: Posición X actual
-            current_y: Posición Y actual
-            current_angle: Ángulo actual del robot
-            
-        Returns:
-            Tuple con (diferencia_angular, distancia_al_objetivo)
-        """
+
+    def update(self, robot):
+        """Lee la pose del robot y devuelve ``(velocidad, giro)``."""
+        pose = robot.get_pose()
+        return self.calculate_control_commands(pose.x, pose.y, pose.theta)
+
+    def calculate_direction_to_target(self, current_x, current_y, current_angle):
+        """Devuelve el error angular y la distancia hasta el objetivo."""
         if self.target_x is None or self.target_y is None:
             return 0.0, 0.0
-        
-        # Calcular vector hacia el objetivo
+
         dx = self.target_x - current_x
         dy = self.target_y - current_y
-        
-        # Calcular ángulo hacia el objetivo
         target_angle = math.atan2(dy, dx)
-        
-        #np.arctan2(np.sin(th1 - th2), np.cos(th1 - th2))
-        
-        # Calcular diferencia angular
-        angle_diff = math.atan2(math.sin(target_angle - current_angle), math.cos(target_angle - current_angle))
-        
-        # Calcular distancia
-        distance = math.sqrt(dx**2 + dy**2)
-        
-        return angle_diff, distance
-    
-    def calculate_control_commands(self, current_x: float, current_y: float, 
-                                 current_angle: float) -> Tuple[float, float]:
-        """
-        Calcula comandos de control (velocidad + velocidad de dirección) para dirigirse al objetivo.
-        
-        Esta es la interfaz principal que funciona con cualquier tipo de robot.
-        
-        Args:
-            current_x: Posición X actual
-            current_y: Posición Y actual  
-            current_angle: Ángulo actual del robot
-            
-        Returns:
-            Tuple con (velocidad_lineal, velocidad_de_dirección)
-        """
-        angle_diff, distance = self.calculate_direction_to_target(
-            current_x, current_y, current_angle
+
+        angle_error = target_angle - current_angle
+        angle_error = math.atan2(math.sin(angle_error), math.cos(angle_error))
+        distance = math.hypot(dx, dy)
+
+        return angle_error, distance
+
+    def calculate_control_commands(self, current_x, current_y, current_angle):
+        """Calcula un control proporcional para alcanzar el objetivo."""
+        angle_error, distance = self.calculate_direction_to_target(
+            current_x,
+            current_y,
+            current_angle,
         )
-        
-        if distance < self.tolerance:  # Ya llegamos al objetivo
+
+        if distance < self.tolerance:
             return 0.0, 0.0
-        
-        # Velocidad proporcional a la distancia (sin límites - cada robot los aplica)
-        drive_speed = distance * self.linear_gain
-        
-        # Velocidad de giro proporcional al error angular (sin límites - cada robot los aplica)
-        steering_speed = angle_diff * self.steering_gain
-        
-        return drive_speed, steering_speed
-    
-    def is_target_reached(self, current_x: float, current_y: float) -> bool:
-        """
-        Verifica si se ha alcanzado el objetivo.
-        
-        Args:
-            current_x: Posición X actual
-            current_y: Posición Y actual
-            tolerance: Tolerancia de proximidad
-            
-        Returns:
-            True si se alcanzó el objetivo
-        """
+
+        linear_speed = self.linear_gain * distance
+        angular_speed = self.steering_gain * angle_error
+        return linear_speed, angular_speed
+
+    def is_target_reached(self, current_x, current_y):
+        """Indica si la posición está dentro de la tolerancia del objetivo."""
         if self.target_x is None or self.target_y is None:
             return False
-        
-        distance = math.sqrt(
-            (self.target_x - current_x)**2 + (self.target_y - current_y)**2
-        )
-        
-        return distance < self.tolerance
 
-if __name__ == "__main__":
-    # Ejemplo de uso del controlador de navegación
-    print("=== NavigationController sin límites máximos ===")
-    controller = NavigationController(linear_gain=1.5, steering_gain=1.0)
-    controller.set_target(2.0, 2.0, tol=0.1)
-
-    # Estado inicial del robot
-    current_x, current_y, current_angle = 0.0, 0.0, 0.0
-
-    # Simulación usando comandos unificados
-    for i in range(15):
-        if controller.is_target_reached(current_x, current_y):
-            break
-            
-        drive_speed, steering_speed = controller.calculate_control_commands(
-            current_x, current_y, current_angle
-        )
-        print(f"Paso {i+1}: Pos=({current_x:.2f}, {current_y:.2f}), "
-              f"Velocidad={drive_speed:.2f}, Velocidad giro={steering_speed:.2f}")
-
-        # Simulación simple usando modelo cinemático
-        dt = 0.1
-        current_x += drive_speed * math.cos(current_angle) * dt
-        current_y += drive_speed * math.sin(current_angle) * dt
-        current_angle += steering_speed * dt  # Modelo simplificado
-
-    print("¡Navegación completada!")
+        dx = self.target_x - current_x
+        dy = self.target_y - current_y
+        return math.hypot(dx, dy) < self.tolerance
