@@ -63,15 +63,16 @@ def run_waypoint_navigation_demo(RobotClass):
     try:
         # Bucle principal de control
         while robot.step() != -1:
+            if not robot.is_ready(controller.required_capabilities):
+                continue
+
             iteration_count += 1
             
             pose = robot.get_pose()
             current_x, current_y, current_angle = pose.x, pose.y, pose.theta
 
             # Actualizar controlador y obtener comandos
-            drive_speed, steering_speed = controller.update(
-                robot, current_x, current_y, current_angle
-            )
+            drive_speed, steering_speed = controller.update(robot)
             
             # Aplicar comandos al robot
             robot.set_drive_command(drive_speed, steering_speed)

@@ -37,6 +37,21 @@ class NavigationController:
             self.required_capabilities,
             consumer_name=type(self).__name__,
         )
+
+    def update(self, robot) -> Tuple[float, float]:
+        """Lee el robot y calcula los comandos de un ciclo de control.
+
+        El método no avanza el simulador ni aplica los comandos. Así puede
+        invocarse igual desde el bucle de Webots o desde un temporizador ROS 2.
+
+        Args:
+            robot: Robot compatible que proporciona ``get_pose()``.
+
+        Returns:
+            Tupla ``(velocidad_lineal, velocidad_angular)``.
+        """
+        pose = robot.get_pose()
+        return self.calculate_control_commands(pose.x, pose.y, pose.theta)
         
     def set_target(self, x: float, y: float, tol: float = 0.1):
         """

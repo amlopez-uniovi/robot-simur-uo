@@ -5,9 +5,8 @@ Define los métodos comunes que deben implementar todas las clases de robot.
 """
 
 from abc import ABC, abstractmethod
-from typing import Iterable, FrozenSet
+from typing import FrozenSet, Iterable, Optional
 from ..utils.coordinates import RobotPose
-import math
 
 
 class IRobotBase(ABC):
@@ -37,6 +36,32 @@ class IRobotBase(ABC):
     def supports(self, required_capabilities: Iterable[str]) -> bool:
         """Indica si el robot ofrece todas las capacidades solicitadas."""
         return set(required_capabilities).issubset(self.capabilities)
+
+    def is_ready(
+        self,
+        required_capabilities: Optional[Iterable[str]] = None,
+    ) -> bool:
+        """Indica si las capacidades necesarias ya pueden utilizarse.
+
+        En los robots síncronos, como los usados actualmente en Webots, una
+        capacidad declarada queda disponible cuando Webots entrega el primer
+        paso de simulación. Por eso la implementación base equivale a
+        :meth:`supports`.
+
+        Un adaptador asíncrono futuro (por ejemplo, ROS 2) puede sobrescribir
+        este método y devolver ``False`` hasta haber recibido al menos una
+        medida válida de cada sensor necesario.
+
+        Args:
+            required_capabilities: Capacidades que se van a utilizar. Si se
+                omite, se comprueban todas las capacidades declaradas.
+        """
+        required = (
+            self.capabilities
+            if required_capabilities is None
+            else set(required_capabilities)
+        )
+        return self.supports(required)
 
     def require_capabilities(
         self,
@@ -176,27 +201,3 @@ class IRobotBase(ABC):
     def turn_right(self, speed=2.0):
         """Girar el robot a la derecha"""
         self.set_drive_command(0.0, -speed)
-                    
-    # Métodos abstractos (deben ser implementados por las subclases)
-    @abstractmethod
-    def step(self, time_step=None) -> None:
-        """
-        Ejecuta un paso de simulación.
-        
-        Args:
-            dt: Paso de tiempo en segundos
-        """
-        # Actualiza la pose del robot usando velocidades actuales y el paso de tiempo dt
-
-        # Extraer la pose actual
-        x, y, theta = self.pose.x, self.pose.y, self.pose.theta
-
-        # Actualizar orientación
-        theta_new = theta + self.steering_speed * time_step
-
-        # Actualizar posición
-        x_new = x + self.forward_speed * math.cos(theta) * time_step
-        y_new = y + self.forward_speed * math.sin(theta) * time_step
-
-        # Actualizar la pose
-        self.pose = RobotPose(x_new, y_new, theta_new)

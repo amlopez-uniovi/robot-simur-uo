@@ -19,13 +19,13 @@
   </defs>
 
   <rect width="1600" height="1050" fill="white"/>
-  <text x="800" y="48" text-anchor="middle" class="title">Jerarquía actual y contrato de capacidades</text>
+  <text x="800" y="48" text-anchor="middle" class="title">Jerarquía y ejecución independiente del entorno</text>
 
   <text x="390" y="95" text-anchor="middle" class="section">Robots</text>
 
   <rect x="170" y="120" width="440" height="72" class="box abstract"/>
   <text x="390" y="150" text-anchor="middle" class="name">IRobotBase</text>
-  <text x="390" y="176" text-anchor="middle" class="small">pose · step · stop · capacidades disponibles</text>
+  <text x="390" y="176" text-anchor="middle" class="small">pose · actuación · stop · capacidades · is_ready</text>
 
   <path d="M390 192 L390 235" class="relation"/>
   <rect x="170" y="235" width="440" height="72" class="box abstract"/>
@@ -36,7 +36,7 @@
   <rect x="80" y="350" width="620" height="92" class="box abstract"/>
   <text x="390" y="380" text-anchor="middle" class="name">WebotsDifferentialRobotWithLidarGpsCompass</text>
   <text x="390" y="406" text-anchor="middle" class="small">sensores: lidar · gps · compass</text>
-  <text x="390" y="429" text-anchor="middle" class="small">capacidades: pose_2d · range_scan</text>
+  <text x="390" y="429" text-anchor="middle" class="small">pose_2d · range_scan · step exclusivo de Webots</text>
 
   <path d="M390 442 L390 480 L230 480 L230 525" class="relation"/>
   <path d="M390 442 L390 480 L550 480 L550 525" class="relation"/>
@@ -88,8 +88,8 @@
   <text x="735" y="685" class="small">comprueba y usa</text>
 
   <rect x="120" y="800" width="1360" height="170" class="box"/>
-  <text x="800" y="835" text-anchor="middle" class="section">Separación fundamental</text>
-  <text x="800" y="875" text-anchor="middle" class="text">Los robots declaran sensores físicos y capacidades funcionales.</text>
-  <text x="800" y="910" text-anchor="middle" class="text">Los controladores no dependen de EPuck o RosBot: declaran required_capabilities.</text>
-  <text x="800" y="945" text-anchor="middle" class="text">check_compatibility(robot) informa al arrancar si falta alguna capacidad.</text>
+  <text x="800" y="835" text-anchor="middle" class="section">Separación fundamental y ciclo de control</text>
+  <text x="800" y="875" text-anchor="middle" class="text">IRobotBase no contiene step: describe un robot simulado o físico.</text>
+  <text x="800" y="910" text-anchor="middle" class="text">Webots: step() activa cada ciclo · ROS 2 futuro: lo activa un temporizador.</text>
+  <text x="800" y="945" text-anchor="middle" class="text">En ambos casos: controller.update(robot) → robot.set_drive_command(...)</text>
 </svg>

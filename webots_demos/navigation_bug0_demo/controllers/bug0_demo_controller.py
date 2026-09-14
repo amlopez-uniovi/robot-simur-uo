@@ -3,7 +3,6 @@ Controlador base para la demo de navegación Bug0 (EPuck y RosBot)
 Estructura unificada: inicialización, bucle principal, sensores, control y logging
 """
 from robot_simur_uo.controllers.bug0_range_scan import Bug0RangeScanController
-import numpy as np
 
 def run_bug0_demo(RobotClass):
     """
@@ -25,6 +24,9 @@ def run_bug0_demo(RobotClass):
     print(f"Iniciando demo Bug0 para {RobotClass.__name__}...")
 
     while robot.step() != -1:
+        if not robot.is_ready(controller.required_capabilities):
+            continue
+
         iteration += 1
 
         pose = robot.get_pose()
@@ -35,13 +37,7 @@ def run_bug0_demo(RobotClass):
             robot.set_drive_command(0.0, 0.0)
             break
 
-        front_distance = None
-        if hasattr(robot, 'lidar_manager'):
-            _, _, _, front_distance = robot.lidar_manager.get_closest_obstacle_in_angle_range(-np.pi/4, np.pi/4)
-
-        drive_speed, steering_speed = controller.calculate_control_commands(
-            current_x, current_y, current_angle, front_distance
-        )
+        drive_speed, steering_speed = controller.update(robot)
         robot.set_drive_command(drive_speed, steering_speed)
 
         print(f"Posición: ({current_x:.2f}, {current_y:.2f}) → Destino: ({controller.target_x:.2f}, {controller.target_y:.2f})")

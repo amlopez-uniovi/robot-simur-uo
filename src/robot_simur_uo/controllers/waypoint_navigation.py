@@ -90,19 +90,18 @@ class WaypointNavigationController(NavigationLookAhead):
         print(f"   Modo cíclico: {'Sí' if self.cycle_waypoints else 'No'}")
         print(f"   Primer objetivo: ({self.waypoints[0][0]:.2f}, {self.waypoints[0][1]:.2f})")
     
-    def update(self, robot: 'IRobotBase', current_x: float, current_y: float, current_angle: float) -> Tuple[float, float]:
+    def update(self, robot: 'IRobotBase') -> Tuple[float, float]:
         """
         Actualiza el controlador y devuelve comandos de velocidad.
         
         Args:
             robot (:class:`robot_simur_uo.interfaces.irobot_base.IRobotBase`): Instancia del robot
-            current_x: Posición X actual
-            current_y: Posición Y actual
-            current_angle: Ángulo actual del robot (radianes)
-        
         Returns:
             Tupla (velocidad_avance, velocidad_giro)
         """
+        pose = robot.get_pose()
+        current_x, current_y, current_angle = pose.x, pose.y, pose.theta
+
         # Incrementar contador de iteraciones
         self._iteration_count += 1
         

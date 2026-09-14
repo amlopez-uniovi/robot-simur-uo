@@ -13,6 +13,7 @@ Ejemplo:
     >>> print(v, w)
 """
 
+import math
 from typing import Tuple
 from ..capabilities import RANGE_SCAN
 from .navigation import NavigationController
@@ -29,6 +30,26 @@ class Bug0RangeScanController(NavigationController):
         """Inicializa el controlador Bug0 simple."""
         super().__init__(linear_gain, steering_gain)
         self.obstacle_threshold = obstacle_threshold 
+
+    def update(self, robot) -> Tuple[float, float]:
+        """Calcula un ciclo usando la pose y el barrido de rango del robot."""
+        pose = robot.get_pose()
+        scan = robot.get_range_scan()
+        front_distances = [
+            distance
+            for distance, angle in scan
+            if -math.pi / 4 <= angle <= math.pi / 4
+            and math.isfinite(distance)
+            and distance > 0.0
+        ]
+        # Un barrido sin retornos finitos representa espacio libre, no un error.
+        front_distance = min(front_distances) if front_distances else float("inf")
+        return self.calculate_control_commands(
+            pose.x,
+            pose.y,
+            pose.theta,
+            front_distance,
+        )
         
     def calculate_control_commands(self, 
                                  current_x: float, 

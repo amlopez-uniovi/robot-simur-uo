@@ -2,6 +2,7 @@ import math
 from .navigation_lookahead import NavigationLookAhead
 from typing import Tuple
 from ..capabilities import RANGE_SCAN
+from ..utils.coordinates import polar_to_cartesian, transform_points
 
 class PotentialFieldRangeScanController(NavigationLookAhead):
     """
@@ -21,6 +22,31 @@ class PotentialFieldRangeScanController(NavigationLookAhead):
         self.attraction_gain = attraction_gain
         self.repulsion_gain = repulsion_gain
         self.repulsion_threshold = repulsion_threshold
+
+    def update(self, robot) -> Tuple[float, float]:
+        """Calcula un ciclo a partir de la pose y del barrido de rango."""
+        pose = robot.get_pose()
+        valid_readings = [
+            (distance, angle)
+            for distance, angle in robot.get_range_scan()
+            if math.isfinite(distance) and distance > 0.0
+        ]
+
+        if valid_readings:
+            distance, angle = min(valid_readings, key=lambda reading: reading[0])
+            local_point = polar_to_cartesian([(angle, distance)])
+            global_point = transform_points(local_point, pose.to_tuple())
+            obstacle_x, obstacle_y = global_point[0]
+        else:
+            obstacle_x, obstacle_y = float("inf"), float("inf")
+
+        return self.calculate_control_commands(
+            pose.x,
+            pose.y,
+            pose.theta,
+            obstacle_x,
+            obstacle_y,
+        )
 
     def calculate_goal_virtual(self, current_x: float, current_y: float, obstacle_x: float, obstacle_y: float) -> Tuple[float, float]:
         # Fuerza atractiva hacia el objetivo
@@ -103,4 +129,3 @@ class PotentialFieldRangeScanController(NavigationLookAhead):
         print(f"\t[PF] Goal virtual: x={goal_x:.3f}, y={goal_y:.3f}")
        
         return drive_speed, steering_speed
-

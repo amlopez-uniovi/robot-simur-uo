@@ -29,13 +29,14 @@ def run_random_navigation_demo(RobotClass):
     iteration_count = 0
     # Bucle principal de control
     while robot.step() != -1:
+        if not robot.is_ready(controller.required_capabilities):
+            continue
+
         iteration_count += 1
         # Obtener posición y orientación actuales usando el controlador de navegación
         current_x, current_y, current_angle = controller.get_robot_state(robot)
         # Actualizar controlador y obtener comandos
-        drive_speed, steering_speed = controller.update(
-            robot, current_x, current_y, current_angle
-        )
+        drive_speed, steering_speed = controller.update(robot)
         # Aplicar comandos al robot
         robot.set_drive_command(drive_speed, steering_speed)
         # Mostrar progreso básico cada 100 iteraciones

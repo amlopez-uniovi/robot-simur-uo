@@ -17,9 +17,9 @@
 
 ## 2) Mapa mental de capas (sin repetir el UML)
 
-1. **`IRobotBase`**: ciclo de control, parada y catálogo de capacidades.
+1. **`IRobotBase`**: pose, actuación, parada, capacidades y disponibilidad de datos.
 2. **`IDifferentialRobot`**: especialización para robots de **dos ruedas motrices** (comandos `(wl, wr)` y utilidades).
-3. **`WebotsDifferentialRobotWithLidarGpsCompass`**: integración con Webots y sensores comunes del curso.
+3. **`WebotsDifferentialRobotWithLidarGpsCompass`**: integración con Webots, su método `step()` y los sensores comunes del curso.
 4. **Clases concretas** (`RosBot`, `EPuck`): motores y sensores específicos de cada modelo.
 
 **Regla de oro:** programa contra **interfaces**; cambia de robot sin tocar tu lógica de control.
@@ -59,17 +59,43 @@ controller = Bug0RangeScanController()
 controller.check_compatibility(robot)
 
 while robot.step() != -1:
-    # percepción, decisión y actuación
-    ...
+    if not robot.is_ready(controller.required_capabilities):
+        continue
+
+    drive_speed, steering_speed = controller.update(robot)
+    robot.set_drive_command(drive_speed, steering_speed)
 ```
 
 Si falta una capacidad, la ejecución se detiene con un mensaje que identifica
 el controlador, el robot y las capacidades ausentes.
 
+`is_ready()` cumple una función diferente: confirma que ya pueden usarse los
+datos. En Webots esto ocurre dentro del bucle, después de `step()`. En un futuro
+adaptador ROS 2 devolverá `False` hasta que hayan llegado los primeros mensajes
+de los sensores necesarios.
+
+---
+
+## 4) El entorno activa el controlador
+
+El robot no decide cuándo se ejecuta el algoritmo. El controlador tampoco
+avanza la simulación. El código de entrada conecta ambos elementos:
+
+```python
+while robot.step() != -1:                    # solo Webots
+    if robot.is_ready(controller.required_capabilities):
+        command = controller.update(robot)   # común a Webots y ROS 2
+        robot.set_drive_command(*command)    # común a Webots y ROS 2
+```
+
+Cuando se incorpore ROS 2, los callbacks almacenarán las últimas lecturas y un
+temporizador invocará las mismas dos últimas líneas. No habrá que añadir
+`step()` a un robot ROS ni modificar el controlador.
+
 ---
 
 
-## 4) Inicio rápido (5 min)
+## 5) Inicio rápido (5 min)
 
 ### La demo `_skeleton_demo`: tu plantilla para nuevos proyectos
 

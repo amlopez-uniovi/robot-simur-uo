@@ -20,6 +20,9 @@ def run_basic_demo(RobotClass):
     print(f"Iniciando demo básica para {RobotClass.__name__}...")
 
     while robot.step() != -1:
+        if not robot.is_ready(controller.required_capabilities):
+            continue
+
         iteration += 1
 
         pose = robot.get_pose()
@@ -30,9 +33,7 @@ def run_basic_demo(RobotClass):
             robot.set_drive_command(0.0, 0.0)
             break
 
-        drive_speed, steering_speed = controller.calculate_control_commands(
-            current_x, current_y, current_angle
-        )
+        drive_speed, steering_speed = controller.update(robot)
         robot.set_drive_command(drive_speed, steering_speed)
 
         print(f"Posición: ({current_x:.2f}, {current_y:.2f}) → Destino: ({controller.target_x:.2f}, {controller.target_y:.2f})")

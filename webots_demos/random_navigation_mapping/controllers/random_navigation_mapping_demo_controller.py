@@ -31,11 +31,15 @@ def run_random_navigation_mapping_demo(RobotClass):
         goal_tolerance=0.1
     )
     controller.check_compatibility(robot)
-    robot.require_capabilities({RANGE_SCAN}, "La demo de mapeo")
+    required_capabilities = controller.required_capabilities | {RANGE_SCAN}
+    robot.require_capabilities(required_capabilities, "La demo de mapeo")
     iteration_count = 0
     fig_visualizacion = None
     # Bucle principal de control
     while robot.step() != -1:
+        if not robot.is_ready(required_capabilities):
+            continue
+
         iteration_count += 1
         # Actualizar mapa de ocupación usando puntos XY de obstáculos detectados
         obstacle_points, free_points = robot.get_lidar_manager().get_obstacle_points_xy()
@@ -46,9 +50,7 @@ def run_random_navigation_mapping_demo(RobotClass):
         # Obtener posición y orientación actuales usando el controlador de navegación
         current_x, current_y, current_angle = controller.get_robot_state(robot)
         # Actualizar controlador y obtener comandos
-        drive_speed, steering_speed = controller.update(
-            robot, current_x, current_y, current_angle
-        )
+        drive_speed, steering_speed = controller.update(robot)
         # Aplicar comandos al robot
         robot.set_drive_command(drive_speed, steering_speed)
         # Mostrar progreso básico cada 100 iteraciones

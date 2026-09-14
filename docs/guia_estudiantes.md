@@ -75,9 +75,14 @@ La comprobación debe hacerse una vez, antes del bucle de Webots:
 controller.check_compatibility(robot)
 
 while robot.step() != -1:
-    # leer, decidir y actuar
-    ...
+    if not robot.is_ready(controller.required_capabilities):
+        continue
+
+    drive_speed, steering_speed = controller.update(robot)
+    robot.set_drive_command(drive_speed, steering_speed)
 ```
 
 Consulta el tutorial de jerarquía para ver el diagrama completo y la relación
-entre robots, sensores y controladores.
+entre robots, sensores y controladores. La guía de arquitectura explica por qué
+`step()` pertenece exclusivamente a Webots y cómo se reutilizará el mismo
+controlador en ROS 2.

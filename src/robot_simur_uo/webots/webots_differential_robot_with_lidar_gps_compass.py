@@ -25,6 +25,7 @@ class WebotsDifferentialRobotWithLidarGpsCompass(IDifferentialRobot):
         super().__init__(wheel_radius, wheel_base)  # Llama al __init__ de IDifferentialRobot
         self.robot = Robot() #Llamada a la API de Webots
         self.time_step = time_step
+        self._has_completed_step = False
         self._init_common_components()
         self._init_specific_components()
         self._declare_common_sensors_and_capabilities()
@@ -154,6 +155,17 @@ class WebotsDifferentialRobotWithLidarGpsCompass(IDifferentialRobot):
     def get_lidar_manager(self):
         """Obtener el LidarManager configurado"""
         return self.lidar_manager
+
+    def get_range_scan(self):
+        """Devuelve el barrido actual como pares ``(distancia, ángulo)``.
+
+        Este es el acceso independiente de Webots que deben usar los
+        controladores. ``LidarManager`` queda como utilidad específica del
+        simulador para las demos que necesiten procesamiento adicional.
+        """
+        if self.lidar_manager is None:
+            raise RuntimeError("El robot no dispone de un sensor de rango configurado")
+        return self.lidar_manager.get_raw_data_with_angles()
     
     def get_compass_manager(self):
         """Obtener el CompassManager configurado"""
@@ -274,10 +286,18 @@ class WebotsDifferentialRobotWithLidarGpsCompass(IDifferentialRobot):
         else:
             print("Warning: No log message available. Subclases should set self.log_message before calling super().log_devices()")
     
-    # Evolución de la simulación
+    # Evolución de Webots (no forma parte de la interfaz general de robot)
+    def is_ready(self, required_capabilities=None):
+        """Indica si Webots ya ha producido la primera muestra de sensores."""
+        return self._has_completed_step and super().is_ready(required_capabilities)
+
     def step(self, time_step=None):
         """
-        Ejecuta un paso de simulación en Webots de forma uniforme para cualquier robot.
+        Ejecuta un paso de Webots de forma uniforme para cualquier robot.
+
+        ``step`` pertenece al adaptador Webots, no a ``IRobotBase``. Otros
+        entornos pueden activar el mismo controlador de otra manera; ROS 2,
+        por ejemplo, lo hará desde un temporizador y callbacks de sensores.
 
         Args:
             time_step (int, optional): Duración del paso en milisegundos. Si no se especifica, se usa self.time_step.
@@ -292,4 +312,7 @@ class WebotsDifferentialRobotWithLidarGpsCompass(IDifferentialRobot):
         """
         if time_step is None:
             time_step = self.time_step
-        return self.robot.step(time_step)
+        result = self.robot.step(time_step)
+        if result != -1:
+            self._has_completed_step = True
+        return result

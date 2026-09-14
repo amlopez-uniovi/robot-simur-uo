@@ -36,6 +36,7 @@ Contents
     Changelog <changelog>
     Module Reference <api/modules>
     guia_estudiantes.md
+    Arquitectura y ciclo de ejecución <arquitectura.md>
     Tutorial de jerarquía y capacidades <tutorials/jerarquia robots/tutorial_jerarquia_robots.md>
 
 

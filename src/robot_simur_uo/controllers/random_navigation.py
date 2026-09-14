@@ -112,19 +112,16 @@ class RandomNavigationController(NavigationController):
         
         print(f"\n🎯 NUEVO OBJETIVO #{self.goals_reached + 1}: ({self.current_goal[0]:.2f}, {self.current_goal[1]:.2f})")
     
-    def update(self, robot: "IRobotBase", current_x: float, current_y: float, current_angle: float) -> Tuple[float, float]:
+    def update(self, robot: "IRobotBase") -> Tuple[float, float]:
         """
         Actualiza el controlador y retorna comandos de velocidad.
         
         Args:
             robot (:class:`robot_simur_uo.interfaces.irobot_base.IRobotBase`): Instancia del robot para obtener datos de sensores
-            current_x: Posición X actual
-            current_y: Posición Y actual  
-            current_angle: Ángulo actual del robot
-            
         Returns:
             Tupla (velocidad_lineal, velocidad_angular)
         """
+        current_x, current_y, current_angle = self.get_robot_state(robot)
         self.iteration_count += 1
         
         # Si no hay objetivo o se alcanzó el actual, generar uno nuevo
