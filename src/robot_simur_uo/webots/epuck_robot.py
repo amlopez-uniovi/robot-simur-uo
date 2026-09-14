@@ -9,7 +9,7 @@ from .webots_differential_robot_with_lidar_gps_compass import (
 class EPuck(WebotsDifferentialRobotWithLidarGpsCompass):
     """e-puck con motores, sensores de proximidad y cámara RGB."""
 
-    def __init__(self, time_step=64):
+    def __init__(self, simulation):
         self.distance_sensor_names = [
             "ps0",
             "ps1",
@@ -21,7 +21,7 @@ class EPuck(WebotsDifferentialRobotWithLidarGpsCompass):
             "ps7",
         ]
 
-        super().__init__(wheel_radius=0.0205, wheel_base=0.052, time_step=time_step)
+        super().__init__(simulation, wheel_radius=0.0205, wheel_base=0.052)
 
         self.max_velocity = 6.28 * 0.99
         self.sensor_types.update({"distance_sensors", "rgb_camera"})
@@ -30,12 +30,12 @@ class EPuck(WebotsDifferentialRobotWithLidarGpsCompass):
     def _init_specific_components(self):
         self._init_motors()
         self._init_distance_sensors()
-        self.rgb_camera = self.robot.getDevice("camera")
+        self.rgb_camera = self.webots_robot.getDevice("camera")
         self.rgb_camera.enable(self.time_step)
 
     def _init_motors(self):
-        self.left_motor = self.robot.getDevice("left wheel motor")
-        self.right_motor = self.robot.getDevice("right wheel motor")
+        self.left_motor = self.webots_robot.getDevice("left wheel motor")
+        self.right_motor = self.webots_robot.getDevice("right wheel motor")
 
         self.left_motor.setPosition(float("inf"))
         self.right_motor.setPosition(float("inf"))
@@ -46,7 +46,7 @@ class EPuck(WebotsDifferentialRobotWithLidarGpsCompass):
         self.distance_sensors = []
 
         for name in self.distance_sensor_names:
-            sensor = self.robot.getDevice(name)
+            sensor = self.webots_robot.getDevice(name)
             sensor.enable(self.time_step)
             self.distance_sensors.append(sensor)
 

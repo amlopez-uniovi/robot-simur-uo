@@ -7,24 +7,15 @@ from ..interfaces.idifferential_robot import IDifferentialRobot
 from ..utils.coordinates import RobotPose
 from ..utils.lidar_manager import LidarManager
 
-try:
-    from controller import Robot
-except ImportError:
-    class Robot:
-        def __init__(self):
-            raise RuntimeError(
-                "El módulo controller solo está disponible dentro de Webots."
-            )
-
 
 class WebotsDifferentialRobotWithLidarGpsCompass(IDifferentialRobot):
     """Robot diferencial Webots con GPS, brújula y LiDAR."""
 
-    def __init__(self, wheel_radius, wheel_base, time_step=64):
+    def __init__(self, simulation, wheel_radius, wheel_base):
         super().__init__(wheel_radius, wheel_base)
-        self.robot = Robot()
-        self.time_step = time_step
-        self._has_completed_step = False
+        self.simulation = simulation
+        self.webots_robot = simulation.webots_robot
+        self.time_step = simulation.time_step
 
         self._init_common_sensors()
         self._init_specific_components()
@@ -34,7 +25,7 @@ class WebotsDifferentialRobotWithLidarGpsCompass(IDifferentialRobot):
         """Devuelve el primer dispositivo presente en Webots."""
         for name in possible_names:
             try:
-                device = self.robot.getDevice(name)
+                device = self.webots_robot.getDevice(name)
                 if device is not None:
                     return device
             except Exception:
@@ -63,7 +54,7 @@ class WebotsDifferentialRobotWithLidarGpsCompass(IDifferentialRobot):
         self.lidar_manager = None
         if lidar_name is not None:
             self.lidar_manager = LidarManager(
-                self.robot,
+                self.webots_robot,
                 lidar_name,
                 self.time_step,
             )
@@ -121,16 +112,6 @@ class WebotsDifferentialRobotWithLidarGpsCompass(IDifferentialRobot):
 
     def is_ready(self, required_capabilities=None):
         """Espera al primer paso antes de permitir lecturas."""
-        return self._has_completed_step and super().is_ready(required_capabilities)
-
-    def step(self, time_step=None):
-        """Avanza Webots un paso. No forma parte de ``IRobotBase``."""
-        if time_step is None:
-            time_step = self.time_step
-
-        result = self.robot.step(time_step)
-
-        if result != -1:
-            self._has_completed_step = True
-
-        return result
+        return self.simulation.has_completed_step() and super().is_ready(
+            required_capabilities
+        )

@@ -10,9 +10,14 @@ from .controllers import (
     ReactiveNavigationRangeScanController,
     WaypointNavigationController,
 )
-from .interfaces import IDifferentialRobot, IRobotBase
+from .interfaces import IDifferentialRobot, IRobotBase, ISynchronousSimulation
 from .utils import LidarManager, RobotPose, polar_to_cartesian, transform_points
-from .webots import EPuck, RosBot, WebotsDifferentialRobotWithLidarGpsCompass
+from .webots import (
+    EPuck,
+    RosBot,
+    WebotsDifferentialRobotWithLidarGpsCompass,
+    WebotsSimulation,
+)
 
 try:
     __version__ = version("robot-simur-uo")
@@ -23,6 +28,7 @@ __all__ = [
     "EPuck",
     "IDifferentialRobot",
     "IRobotBase",
+    "ISynchronousSimulation",
     "LidarManager",
     "NavigationController",
     "NavigationLookAhead",
@@ -33,6 +39,7 @@ __all__ = [
     "RosBot",
     "WaypointNavigationController",
     "WebotsDifferentialRobotWithLidarGpsCompass",
+    "WebotsSimulation",
     "polar_to_cartesian",
     "transform_points",
 ]

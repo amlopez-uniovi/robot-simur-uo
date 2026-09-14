@@ -10,6 +10,7 @@
 ## 1) Objetivos de aprendizaje
 - Controlar un robot diferencial mediante una **API estable** (simulador u hardware).
 - Entender la separación entre **interfaz** (qué) e **implementación** (cómo).
+- Distinguir el robot de la simulación síncrona que hace avanzar el tiempo.
 - Extender la jerarquía creando nuevas clases concretas.
 - Reconocer qué capacidades requiere un controlador antes de ejecutarlo.
 
@@ -19,8 +20,10 @@
 
 1. **`IRobotBase`**: pose, actuación, parada, capacidades y disponibilidad de datos.
 2. **`IDifferentialRobot`**: especialización para robots de **tracción diferencial**. Convierte un comando de avance y giro en una velocidad para las ruedas de cada lado; sirve tanto para un e-puck de dos ruedas como para un RosBot de cuatro.
-3. **`WebotsDifferentialRobotWithLidarGpsCompass`**: integración con Webots, su método `step()` y los sensores comunes del curso.
-4. **Clases concretas** (`RosBot`, `EPuck`): motores y sensores específicos de cada modelo.
+3. **`ISynchronousSimulation`**: contrato mínimo de un simulador que avanza mediante `step()`.
+4. **`WebotsSimulation`**: implementación síncrona que posee la instancia de Webots y controla el tiempo.
+5. **`WebotsDifferentialRobotWithLidarGpsCompass`**: acceso común a los dispositivos Webots del curso, sin controlar el tiempo.
+6. **Clases concretas** (`RosBot`, `EPuck`): motores y sensores específicos de cada modelo.
 
 **Regla de oro:** programa contra **interfaces**; cambia de robot sin tocar tu lógica de control.
 
@@ -54,11 +57,15 @@ print(ReactiveNavigationRangeScanController.required_capabilities)
 La compatibilidad se comprueba una sola vez, antes del bucle:
 
 ```python
-robot = RosBot()
+from robot_simur_uo.controllers import ReactiveNavigationRangeScanController
+from robot_simur_uo.webots import RosBot, WebotsSimulation
+
+simulation = WebotsSimulation()
+robot = RosBot(simulation)
 controller = ReactiveNavigationRangeScanController()
 controller.check_compatibility(robot)
 
-while robot.step() != -1:
+while simulation.step():
     if not robot.is_ready(controller.required_capabilities):
         continue
 
@@ -76,21 +83,23 @@ de los sensores necesarios.
 
 ---
 
-## 4) El entorno activa el controlador
+## 4) La simulación síncrona hace avanzar el tiempo
 
 El robot no decide cuándo se ejecuta el algoritmo. El controlador tampoco
 avanza la simulación. El código de entrada conecta ambos elementos:
 
 ```python
-while robot.step() != -1:                    # solo Webots
+while simulation.step():                     # Webots o CoppeliaSim
     if robot.is_ready(controller.required_capabilities):
         linear_speed, angular_speed = controller.update(robot)
         robot.set_drive_command(linear_speed, angular_speed)
 ```
 
-Cuando se incorpore ROS 2, los callbacks almacenarán las últimas lecturas y un
-temporizador invocará las mismas dos últimas líneas. No habrá que añadir
-`step()` a un robot ROS ni modificar el controlador.
+En Webots, `simulation` será una instancia de `WebotsSimulation`. Un futuro
+adaptador de CoppeliaSim implementará el mismo contrato síncrono. Cuando se
+incorpore ROS 2, los callbacks almacenarán las últimas lecturas y un
+temporizador invocará las mismas dos últimas líneas: ROS no necesita una
+simulación síncrona ni habrá que modificar el controlador.
 
 ---
 

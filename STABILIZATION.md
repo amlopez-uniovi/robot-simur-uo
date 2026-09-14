@@ -6,9 +6,12 @@ Preparar una versión fiable para la asignatura con una API pequeña y una forma
 directa de programar:
 
 ```python
-robot = RosBot()
+from robot_simur_uo.webots import RosBot, WebotsSimulation
 
-while robot.step() != -1:
+simulation = WebotsSimulation()
+robot = RosBot(simulation)
+
+while simulation.step():
     robot.move_forward()
     print(robot.get_gps_position())
 ```
@@ -18,7 +21,9 @@ modificar las demos antes de estudiar patrones arquitectónicos.
 
 ## Qué no se hará en esta rama
 
-- No se introducirá un nuevo `Runtime`.
+- No se introducirá una jerarquía general de `Runtime`. Solo se define el
+  contrato mínimo `ISynchronousSimulation` para los simuladores que avanzan
+  explícitamente mediante `step()`.
 - No se sustituirán los métodos directos de sensores por una arquitectura de
   proveedores. Se mantiene únicamente un catálogo declarativo y sencillo para
   comprobar la compatibilidad de los controladores.

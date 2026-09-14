@@ -15,8 +15,8 @@ from .webots_differential_robot_with_lidar_gps_compass import (
 class RosBot(WebotsDifferentialRobotWithLidarGpsCompass):
     """RosBot con cuatro ruedas y todos los sensores usados en el curso."""
 
-    def __init__(self, time_step=64):
-        super().__init__(wheel_radius=0.043, wheel_base=0.22, time_step=time_step)
+    def __init__(self, simulation):
+        super().__init__(simulation, wheel_radius=0.043, wheel_base=0.22)
 
         self.max_velocity = 26.0 * 0.99
         self.sensor_types.update(
@@ -41,10 +41,10 @@ class RosBot(WebotsDifferentialRobotWithLidarGpsCompass):
         self._init_imu()
 
     def _init_motors(self):
-        self.front_left_motor = self.robot.getDevice("fl_wheel_joint")
-        self.front_right_motor = self.robot.getDevice("fr_wheel_joint")
-        self.rear_left_motor = self.robot.getDevice("rl_wheel_joint")
-        self.rear_right_motor = self.robot.getDevice("rr_wheel_joint")
+        self.front_left_motor = self.webots_robot.getDevice("fl_wheel_joint")
+        self.front_right_motor = self.webots_robot.getDevice("fr_wheel_joint")
+        self.rear_left_motor = self.webots_robot.getDevice("rl_wheel_joint")
+        self.rear_right_motor = self.webots_robot.getDevice("rr_wheel_joint")
 
         motors = [
             self.front_left_motor,
@@ -67,7 +67,7 @@ class RosBot(WebotsDifferentialRobotWithLidarGpsCompass):
         self.position_sensors = []
 
         for name in names:
-            sensor = self.robot.getDevice(name)
+            sensor = self.webots_robot.getDevice(name)
             sensor.enable(self.time_step)
             self.position_sensors.append(sensor)
 
@@ -76,20 +76,20 @@ class RosBot(WebotsDifferentialRobotWithLidarGpsCompass):
         self.distance_sensors = []
 
         for name in names:
-            sensor = self.robot.getDevice(name)
+            sensor = self.webots_robot.getDevice(name)
             sensor.enable(self.time_step)
             self.distance_sensors.append(sensor)
 
     def _init_cameras(self):
-        self.rgb_camera = self.robot.getDevice("camera rgb")
-        self.depth_camera = self.robot.getDevice("camera depth")
+        self.rgb_camera = self.webots_robot.getDevice("camera rgb")
+        self.depth_camera = self.webots_robot.getDevice("camera depth")
         self.rgb_camera.enable(self.time_step)
         self.depth_camera.enable(self.time_step)
 
     def _init_imu(self):
-        self.accelerometer = self.robot.getDevice("imu accelerometer")
-        self.gyro = self.robot.getDevice("imu gyro")
-        self.imu_compass = self.robot.getDevice("imu compass")
+        self.accelerometer = self.webots_robot.getDevice("imu accelerometer")
+        self.gyro = self.webots_robot.getDevice("imu gyro")
+        self.imu_compass = self.webots_robot.getDevice("imu compass")
 
         self.accelerometer.enable(self.time_step)
         self.gyro.enable(self.time_step)

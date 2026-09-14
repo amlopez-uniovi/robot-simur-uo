@@ -12,23 +12,23 @@
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-   
-  <link rel="stylesheet" href="../../../_static/custom.css" type="text/css" />
-  
 
-  
-  
+  <link rel="stylesheet" href="../../../_static/custom.css" type="text/css" />
+
+
+
+
 
   </head><body>
-  
+
 
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
-          
+
 
           <div class="body" role="main">
-            
+
   <h1>Source code for robot_simur_uo.webots.epuck_robot</h1><div class="highlight"><pre>
 <span></span><span class="sd">&quot;&quot;&quot;Configuración del robot e-puck utilizado en Webots.&quot;&quot;&quot;</span>
 
@@ -43,7 +43,7 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">EPuck</span><span class="p">(</span><span class="n">WebotsDifferentialRobotWithLidarGpsCompass</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;e-puck con motores, sensores de proximidad y cámara RGB.&quot;&quot;&quot;</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time_step</span><span class="o">=</span><span class="mi">64</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">simulation</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">distance_sensor_names</span> <span class="o">=</span> <span class="p">[</span>
             <span class="s2">&quot;ps0&quot;</span><span class="p">,</span>
             <span class="s2">&quot;ps1&quot;</span><span class="p">,</span>
@@ -55,7 +55,7 @@
             <span class="s2">&quot;ps7&quot;</span><span class="p">,</span>
         <span class="p">]</span>
 
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">wheel_radius</span><span class="o">=</span><span class="mf">0.0205</span><span class="p">,</span> <span class="n">wheel_base</span><span class="o">=</span><span class="mf">0.052</span><span class="p">,</span> <span class="n">time_step</span><span class="o">=</span><span class="n">time_step</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="n">wheel_radius</span><span class="o">=</span><span class="mf">0.0205</span><span class="p">,</span> <span class="n">wheel_base</span><span class="o">=</span><span class="mf">0.052</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">max_velocity</span> <span class="o">=</span> <span class="mf">6.28</span> <span class="o">*</span> <span class="mf">0.99</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">sensor_types</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;distance_sensors&quot;</span><span class="p">,</span> <span class="s2">&quot;rgb_camera&quot;</span><span class="p">})</span>
@@ -64,12 +64,12 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_init_specific_components</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_init_motors</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_init_distance_sensors</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">rgb_camera</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">robot</span><span class="o">.</span><span class="n">getDevice</span><span class="p">(</span><span class="s2">&quot;camera&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rgb_camera</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">webots_robot</span><span class="o">.</span><span class="n">getDevice</span><span class="p">(</span><span class="s2">&quot;camera&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">rgb_camera</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">time_step</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_init_motors</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">left_motor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">robot</span><span class="o">.</span><span class="n">getDevice</span><span class="p">(</span><span class="s2">&quot;left wheel motor&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">right_motor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">robot</span><span class="o">.</span><span class="n">getDevice</span><span class="p">(</span><span class="s2">&quot;right wheel motor&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">left_motor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">webots_robot</span><span class="o">.</span><span class="n">getDevice</span><span class="p">(</span><span class="s2">&quot;left wheel motor&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">right_motor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">webots_robot</span><span class="o">.</span><span class="n">getDevice</span><span class="p">(</span><span class="s2">&quot;right wheel motor&quot;</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">left_motor</span><span class="o">.</span><span class="n">setPosition</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="s2">&quot;inf&quot;</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">right_motor</span><span class="o">.</span><span class="n">setPosition</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="s2">&quot;inf&quot;</span><span class="p">))</span>
@@ -80,7 +80,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">distance_sensors</span> <span class="o">=</span> <span class="p">[]</span>
 
         <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">distance_sensor_names</span><span class="p">:</span>
-            <span class="n">sensor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">robot</span><span class="o">.</span><span class="n">getDevice</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">sensor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">webots_robot</span><span class="o">.</span><span class="n">getDevice</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
             <span class="n">sensor</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">time_step</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">distance_sensors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sensor</span><span class="p">)</span>
 
@@ -121,7 +121,7 @@
 </pre></div>
 
           </div>
-          
+
         </div>
       </div>
       <div class="sphinxsidebar" role="navigation" aria-label="Main">
@@ -173,15 +173,15 @@
     </div>
     <div class="footer">
       &#169;2025, amlopez-uniovi.
-      
+
       |
       Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
       &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
-      
+
     </div>
 
-    
 
-    
+
+
   </body>
 </html>

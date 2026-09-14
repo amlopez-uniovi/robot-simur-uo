@@ -1,8 +1,12 @@
+from robot_simur_uo.webots import WebotsSimulation
+
+
 def run_controller_name(RobotClass):
-    robot = RobotClass()
+    simulation = WebotsSimulation()
+    robot = RobotClass(simulation)
 
     try:
-        while robot.step() != -1:
+        while simulation.step():
             if not robot.is_ready():
                 continue
 

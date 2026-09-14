@@ -9,8 +9,8 @@
 **robot-simur-uo** es una librería Python para **simulación y control de robots** en el contexto docente de la Universidad de Oviedo. Proporciona:
 
 - **Controladores** de navegación (reactiva, look-ahead, campos potenciales, aleatoria y por waypoints).
-- **Interfaces de robot** (base y diferencial).
-- **Adaptadores Webots** (e-puck, RosBot).
+- **Interfaces** de robot y de simulación síncrona.
+- **Adaptadores Webots** (simulación, e-puck y RosBot).
 - **Utilidades**: coordenadas, LiDAR y mapas de ocupación.
 
 Objetivo: que el alumnado pueda **experimentar rápido** con robots simulados y luego **profundizar** en el código.
@@ -52,9 +52,10 @@ pip install -e .
 Los sensores físicos y las capacidades funcionales se muestran por separado:
 
 ```python
-from robot_simur_uo.webots import RosBot
+from robot_simur_uo.webots import RosBot, WebotsSimulation
 
-robot = RosBot()
+simulation = WebotsSimulation()
+robot = RosBot(simulation)
 
 print(robot.get_sensor_types())
 print(robot.get_capabilities())
@@ -74,7 +75,7 @@ La comprobación debe hacerse una vez, antes del bucle de Webots:
 ```python
 controller.check_compatibility(robot)
 
-while robot.step() != -1:
+while simulation.step():
     if not robot.is_ready(controller.required_capabilities):
         continue
 
@@ -83,6 +84,6 @@ while robot.step() != -1:
 ```
 
 Consulta el tutorial de jerarquía para ver el diagrama completo y la relación
-entre robots, sensores y controladores. La guía de arquitectura explica por qué
-`step()` pertenece exclusivamente a Webots y cómo se reutilizará el mismo
-controlador en ROS 2.
+entre simulaciones, robots, sensores y controladores. La guía de arquitectura
+explica por qué `step()` pertenece a una simulación síncrona, cómo podrá
+incorporarse CoppeliaSim y cómo se reutilizará el mismo controlador en ROS 2.

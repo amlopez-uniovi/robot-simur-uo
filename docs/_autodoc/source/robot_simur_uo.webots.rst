@@ -33,3 +33,11 @@ robot\_simur\_uo.webots.webots\_differential\_robot\_with\_lidar\_gps\_compass m
    :members:
    :show-inheritance:
    :undoc-members:
+
+robot\_simur\_uo.webots.webots\_simulation module
+--------------------------------------------------
+
+.. automodule:: robot_simur_uo.webots.webots_simulation
+   :members:
+   :show-inheritance:
+   :undoc-members:

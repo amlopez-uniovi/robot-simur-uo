@@ -1,3 +1,6 @@
+from robot_simur_uo.webots import WebotsSimulation
+
+
 def print_sensor_values(robot):
     """Muestra una lectura sencilla de cada sensor disponible."""
     pose = robot.get_pose()
@@ -34,11 +37,12 @@ def print_sensor_values(robot):
 
 def run_sensor_test_demo(RobotClass):
     """Lee los sensores mientras prueba avance, giro y parada."""
-    robot = RobotClass()
+    simulation = WebotsSimulation()
+    robot = RobotClass(simulation)
     iteration = 0
 
     try:
-        while robot.step() != -1:
+        while simulation.step():
             if not robot.is_ready():
                 continue
 

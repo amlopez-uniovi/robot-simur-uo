@@ -1,12 +1,14 @@
 from robot_simur_uo.capabilities import RANGE_SCAN
 from robot_simur_uo.controllers import RandomNavigationController
+from robot_simur_uo.webots import WebotsSimulation
 from robot_simur_uo.utils.probabilistic_logodds_grid_map import (
     ProbabilisticLogOddsGridMap,
 )
 
 
 def run_random_navigation_mapping_demo(RobotClass):
-    robot = RobotClass()
+    simulation = WebotsSimulation()
+    robot = RobotClass(simulation)
     controller = RandomNavigationController(
         workspace_bounds=(-1.9, 1.9, -1.9, 1.9),
         linear_gain=0.8,
@@ -26,7 +28,7 @@ def run_random_navigation_mapping_demo(RobotClass):
     figure = None
 
     try:
-        while robot.step() != -1:
+        while simulation.step():
             if not robot.is_ready(required_capabilities):
                 continue
 

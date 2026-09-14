@@ -25,3 +25,11 @@ robot\_simur\_uo.interfaces.irobot\_base module
    :members:
    :show-inheritance:
    :undoc-members:
+
+robot\_simur\_uo.interfaces.isynchronous\_simulation module
+------------------------------------------------------------
+
+.. automodule:: robot_simur_uo.interfaces.isynchronous_simulation
+   :members:
+   :show-inheritance:
+   :undoc-members:

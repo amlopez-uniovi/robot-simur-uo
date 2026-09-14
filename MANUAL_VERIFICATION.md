@@ -8,9 +8,9 @@ Webots.
 
 Fecha: 13–14 de septiembre de 2026.
 
-La simplificación posterior de controladores, robots y sensores conserva estas
-comprobaciones como historial. Los mundos de sensores deben ejecutarse de nuevo
-antes de entregar la versión simplificada al alumnado.
+La simplificación posterior conserva estas comprobaciones como historial. Tras
+separar `WebotsSimulation` de los robots, todos los mundos deben ejecutarse de
+nuevo antes de entregar la versión al alumnado.
 
 | Comprobación | Resultado |
 |---|---|
@@ -28,6 +28,7 @@ antes de entregar la versión simplificada al alumnado.
 | Error ante capacidades ausentes | Correcto y legible: identifica controlador, robot y capacidades que faltan |
 | Cálculo de los seis controladores | Comprobado manualmente con poses y barridos de distancia controlados |
 | Inicialización de e-puck y RosBot | Comprobada con dispositivos Webots simulados: sensores, motores, saturación, parada y disponibilidad tras el primer paso |
+| Separación del ciclo síncrono | `step()` pertenece a `ISynchronousSimulation`; los robots Webots ya no avanzan el tiempo |
 | Documentación Sphinx de la API | Generada sin advertencias |
 
 ## Entorno utilizado
@@ -58,10 +59,10 @@ webots_demos/_skeleton_demo/worlds/epuck skeleton world.wbt
 ```
 
 - [x] El mundo abre sin errores de `EXTERNPROTO`.
-- [x] Webots encuentra `epuck_skeleton_controller`.
+- [ ] Webots encuentra `epuck_skeleton_controller` con el nuevo ciclo de simulación.
 - [ ] El robot avanza en línea recta a baja velocidad.
 - [ ] Al detener el controlador, los motores quedan parados.
-- [x] La consola no muestra excepciones durante la ejecución observada.
+- [ ] La consola no muestra excepciones durante la ejecución observada.
 
 ### Demo mínima con RosBot
 
@@ -71,11 +72,11 @@ Mundo:
 webots_demos/_skeleton_demo/worlds/RosBot skeleton world.wbt
 ```
 
-- [x] Webots encuentra `rosbot_skeleton_controller`.
+- [ ] Webots encuentra `rosbot_skeleton_controller` con el nuevo ciclo de simulación.
 - [ ] El robot avanza en línea recta a baja velocidad.
 - [ ] Las cuatro ruedas giran en el sentido esperado.
 - [ ] Al detener el controlador, los motores quedan parados.
-- [x] La consola no muestra excepciones durante la ejecución observada.
+- [ ] La consola no muestra excepciones durante la ejecución observada.
 
 ### Sensores del RosBot
 

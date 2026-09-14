@@ -34,8 +34,8 @@ Descripción
 Proporciona:
 
 - **Controladores** de navegación (reactiva, look-ahead, campos potenciales, aleatoria y por waypoints)
-- **Interfaces de robot** (base y diferencial)
-- **Adaptadores Webots** (e-puck, RosBot)
+- **Interfaces** de robot y de simulación síncrona
+- **Adaptadores Webots** (simulación, e-puck y RosBot)
 - **Utilidades**: coordenadas, LiDAR y mapas de ocupación
 
 Los robots declaran por separado sus sensores físicos y sus capacidades

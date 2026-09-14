@@ -37,7 +37,7 @@
 <p>Herramientas docentes para controlar robots móviles.</p>
 <dl class="py class">
 <dt class="sig sig-object py">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">robot_simur_uo.</span></span><span class="sig-name descname"><span class="pre">EPuck</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/webots/epuck_robot.html#EPuck"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">robot_simur_uo.</span></span><span class="sig-name descname"><span class="pre">EPuck</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">simulation</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/webots/epuck_robot.html#EPuck"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Bases: <a class="reference internal" href="robot_simur_uo.webots.html#robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass.WebotsDifferentialRobotWithLidarGpsCompass" title="robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass.WebotsDifferentialRobotWithLidarGpsCompass"><code class="xref py py-class docutils literal notranslate"><span class="pre">WebotsDifferentialRobotWithLidarGpsCompass</span></code></a></p>
 <p>e-puck con motores, sensores de proximidad y cámara RGB.</p>
 <dl class="py method">
@@ -159,6 +159,25 @@ llegado los primeros mensajes de sus sensores.</p>
 <dt class="sig sig-object py">
 <span class="sig-name descname"><span class="pre">turn_right</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">speed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/interfaces/irobot_base.html#IRobotBase.turn_right"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">robot_simur_uo.</span></span><span class="sig-name descname"><span class="pre">ISynchronousSimulation</span></span><a class="reference internal" href="_modules/robot_simur_uo/interfaces/isynchronous_simulation.html#ISynchronousSimulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<p>Entorno de simulación cuyo tiempo avanza mediante <code class="docutils literal notranslate"><span class="pre">step()</span></code>.</p>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">has_completed_step</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/interfaces/isynchronous_simulation.html#ISynchronousSimulation.has_completed_step"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Indica si ya se ha completado al menos un paso de simulación.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">step</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/interfaces/isynchronous_simulation.html#ISynchronousSimulation.step"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Avanza un paso y devuelve <code class="docutils literal notranslate"><span class="pre">True</span></code> mientras la simulación continúe.</p>
+</dd></dl>
 
 </dd></dl>
 
@@ -379,7 +398,7 @@ llegado los primeros mensajes de sus sensores.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">robot_simur_uo.</span></span><span class="sig-name descname"><span class="pre">RosBot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/webots/rosbot_robot.html#RosBot"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">robot_simur_uo.</span></span><span class="sig-name descname"><span class="pre">RosBot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">simulation</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/webots/rosbot_robot.html#RosBot"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Bases: <a class="reference internal" href="robot_simur_uo.webots.html#robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass.WebotsDifferentialRobotWithLidarGpsCompass" title="robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass.WebotsDifferentialRobotWithLidarGpsCompass"><code class="xref py py-class docutils literal notranslate"><span class="pre">WebotsDifferentialRobotWithLidarGpsCompass</span></code></a></p>
 <p>RosBot con cuatro ruedas y todos los sensores usados en el curso.</p>
 <dl class="py method">
@@ -442,7 +461,7 @@ llegado los primeros mensajes de sus sensores.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">robot_simur_uo.</span></span><span class="sig-name descname"><span class="pre">WebotsDifferentialRobotWithLidarGpsCompass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wheel_radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wheel_base</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/webots/webots_differential_robot_with_lidar_gps_compass.html#WebotsDifferentialRobotWithLidarGpsCompass"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">robot_simur_uo.</span></span><span class="sig-name descname"><span class="pre">WebotsDifferentialRobotWithLidarGpsCompass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">simulation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wheel_radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wheel_base</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/webots/webots_differential_robot_with_lidar_gps_compass.html#WebotsDifferentialRobotWithLidarGpsCompass"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Bases: <a class="reference internal" href="robot_simur_uo.interfaces.html#robot_simur_uo.interfaces.idifferential_robot.IDifferentialRobot" title="robot_simur_uo.interfaces.idifferential_robot.IDifferentialRobot"><code class="xref py py-class docutils literal notranslate"><span class="pre">IDifferentialRobot</span></code></a></p>
 <p>Robot diferencial Webots con GPS, brújula y LiDAR.</p>
 <dl class="py method">
@@ -481,10 +500,17 @@ llegado los primeros mensajes de sus sensores.</p>
 <dd><p>Espera al primer paso antes de permitir lecturas.</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">robot_simur_uo.</span></span><span class="sig-name descname"><span class="pre">WebotsSimulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/webots/webots_simulation.html#WebotsSimulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference internal" href="robot_simur_uo.interfaces.html#robot_simur_uo.interfaces.isynchronous_simulation.ISynchronousSimulation" title="robot_simur_uo.interfaces.isynchronous_simulation.ISynchronousSimulation"><code class="xref py py-class docutils literal notranslate"><span class="pre">ISynchronousSimulation</span></code></a></p>
+<p>Simulación síncrona controlada mediante la API de Webots.</p>
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/webots/webots_differential_robot_with_lidar_gps_compass.html#WebotsDifferentialRobotWithLidarGpsCompass.step"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd><p>Avanza Webots un paso. No forma parte de <code class="docutils literal notranslate"><span class="pre">IRobotBase</span></code>.</p>
+<span class="sig-name descname"><span class="pre">step</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/webots/webots_simulation.html#WebotsSimulation.step"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Avanza Webots y devuelve <code class="docutils literal notranslate"><span class="pre">False</span></code> cuando termina la simulación.</p>
 </dd></dl>
 
 </dd></dl>
@@ -594,6 +620,14 @@ llegado los primeros mensajes de sus sensores.</p>
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="robot_simur_uo.interfaces.html#module-robot_simur_uo.interfaces.isynchronous_simulation">robot_simur_uo.interfaces.isynchronous_simulation module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="robot_simur_uo.interfaces.html#robot_simur_uo.interfaces.isynchronous_simulation.ISynchronousSimulation"><code class="docutils literal notranslate"><span class="pre">ISynchronousSimulation</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="robot_simur_uo.interfaces.html#robot_simur_uo.interfaces.isynchronous_simulation.ISynchronousSimulation.has_completed_step"><code class="docutils literal notranslate"><span class="pre">ISynchronousSimulation.has_completed_step()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="robot_simur_uo.interfaces.html#robot_simur_uo.interfaces.isynchronous_simulation.ISynchronousSimulation.step"><code class="docutils literal notranslate"><span class="pre">ISynchronousSimulation.step()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="robot_simur_uo.utils.html">Utilidades</a><ul>
@@ -681,7 +715,6 @@ llegado los primeros mensajes de sus sensores.</p>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="robot_simur_uo.webots.html#module-robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass">robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="robot_simur_uo.webots.html#robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass.Robot"><code class="docutils literal notranslate"><span class="pre">Robot</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="robot_simur_uo.webots.html#robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass.WebotsDifferentialRobotWithLidarGpsCompass"><code class="docutils literal notranslate"><span class="pre">WebotsDifferentialRobotWithLidarGpsCompass</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="robot_simur_uo.webots.html#robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass.WebotsDifferentialRobotWithLidarGpsCompass.get_compass_orientation"><code class="docutils literal notranslate"><span class="pre">WebotsDifferentialRobotWithLidarGpsCompass.get_compass_orientation()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="robot_simur_uo.webots.html#robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass.WebotsDifferentialRobotWithLidarGpsCompass.get_gps_position"><code class="docutils literal notranslate"><span class="pre">WebotsDifferentialRobotWithLidarGpsCompass.get_gps_position()</span></code></a></li>
@@ -689,7 +722,13 @@ llegado los primeros mensajes de sus sensores.</p>
 <li class="toctree-l4"><a class="reference internal" href="robot_simur_uo.webots.html#robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass.WebotsDifferentialRobotWithLidarGpsCompass.get_pose"><code class="docutils literal notranslate"><span class="pre">WebotsDifferentialRobotWithLidarGpsCompass.get_pose()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="robot_simur_uo.webots.html#robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass.WebotsDifferentialRobotWithLidarGpsCompass.get_range_scan"><code class="docutils literal notranslate"><span class="pre">WebotsDifferentialRobotWithLidarGpsCompass.get_range_scan()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="robot_simur_uo.webots.html#robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass.WebotsDifferentialRobotWithLidarGpsCompass.is_ready"><code class="docutils literal notranslate"><span class="pre">WebotsDifferentialRobotWithLidarGpsCompass.is_ready()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="robot_simur_uo.webots.html#robot_simur_uo.webots.webots_differential_robot_with_lidar_gps_compass.WebotsDifferentialRobotWithLidarGpsCompass.step"><code class="docutils literal notranslate"><span class="pre">WebotsDifferentialRobotWithLidarGpsCompass.step()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="robot_simur_uo.webots.html#module-robot_simur_uo.webots.webots_simulation">robot_simur_uo.webots.webots_simulation module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="robot_simur_uo.webots.html#robot_simur_uo.webots.webots_simulation.WebotsSimulation"><code class="docutils literal notranslate"><span class="pre">WebotsSimulation</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="robot_simur_uo.webots.html#robot_simur_uo.webots.webots_simulation.WebotsSimulation.step"><code class="docutils literal notranslate"><span class="pre">WebotsSimulation.step()</span></code></a></li>
 </ul>
 </li>
 </ul>

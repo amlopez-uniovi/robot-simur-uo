@@ -137,6 +137,25 @@ llegado los primeros mensajes de sus sensores.</p>
 
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">robot_simur_uo.interfaces.</span></span><span class="sig-name descname"><span class="pre">ISynchronousSimulation</span></span><a class="reference internal" href="_modules/robot_simur_uo/interfaces/isynchronous_simulation.html#ISynchronousSimulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<p>Entorno de simulación cuyo tiempo avanza mediante <code class="docutils literal notranslate"><span class="pre">step()</span></code>.</p>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">has_completed_step</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/interfaces/isynchronous_simulation.html#ISynchronousSimulation.has_completed_step"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Indica si ya se ha completado al menos un paso de simulación.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">step</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/interfaces/isynchronous_simulation.html#ISynchronousSimulation.step"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Avanza un paso y devuelve <code class="docutils literal notranslate"><span class="pre">True</span></code> mientras la simulación continúe.</p>
+</dd></dl>
+
+</dd></dl>
+
 <section id="submodules">
 <h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">¶</a></h2>
 </section>
@@ -246,6 +265,29 @@ llegado los primeros mensajes de sus sensores.</p>
 <dt class="sig sig-object py" id="robot_simur_uo.interfaces.irobot_base.IRobotBase.turn_right">
 <span class="sig-name descname"><span class="pre">turn_right</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">speed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/interfaces/irobot_base.html#IRobotBase.turn_right"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#robot_simur_uo.interfaces.irobot_base.IRobotBase.turn_right" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-robot_simur_uo.interfaces.isynchronous_simulation">
+<span id="robot-simur-uo-interfaces-isynchronous-simulation-module"></span><h2>robot_simur_uo.interfaces.isynchronous_simulation module<a class="headerlink" href="#module-robot_simur_uo.interfaces.isynchronous_simulation" title="Link to this heading">¶</a></h2>
+<p>Contrato común para simuladores que avanzan de forma síncrona.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="robot_simur_uo.interfaces.isynchronous_simulation.ISynchronousSimulation">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">robot_simur_uo.interfaces.isynchronous_simulation.</span></span><span class="sig-name descname"><span class="pre">ISynchronousSimulation</span></span><a class="reference internal" href="_modules/robot_simur_uo/interfaces/isynchronous_simulation.html#ISynchronousSimulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#robot_simur_uo.interfaces.isynchronous_simulation.ISynchronousSimulation" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<p>Entorno de simulación cuyo tiempo avanza mediante <code class="docutils literal notranslate"><span class="pre">step()</span></code>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="robot_simur_uo.interfaces.isynchronous_simulation.ISynchronousSimulation.has_completed_step">
+<span class="sig-name descname"><span class="pre">has_completed_step</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/interfaces/isynchronous_simulation.html#ISynchronousSimulation.has_completed_step"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#robot_simur_uo.interfaces.isynchronous_simulation.ISynchronousSimulation.has_completed_step" title="Link to this definition">¶</a></dt>
+<dd><p>Indica si ya se ha completado al menos un paso de simulación.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="robot_simur_uo.interfaces.isynchronous_simulation.ISynchronousSimulation.step">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">step</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/robot_simur_uo/interfaces/isynchronous_simulation.html#ISynchronousSimulation.step"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#robot_simur_uo.interfaces.isynchronous_simulation.ISynchronousSimulation.step" title="Link to this definition">¶</a></dt>
+<dd><p>Avanza un paso y devuelve <code class="docutils literal notranslate"><span class="pre">True</span></code> mientras la simulación continúe.</p>
+</dd></dl>
 
 </dd></dl>
 
