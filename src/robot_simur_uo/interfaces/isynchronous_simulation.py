@@ -4,7 +4,17 @@ from abc import ABC, abstractmethod
 
 
 class ISynchronousSimulation(ABC):
-    """Entorno de simulación cuyo tiempo avanza mediante ``step()``."""
+    """Contrato para entornos cuyo tiempo avanza mediante ``step()``.
+
+    Esta abstracción mantiene el reloj de la simulación fuera del robot: un
+    paso hace avanzar el entorno completo, no un robot particular. También
+    proporciona un punto común para incorporar en el futuro otros simuladores
+    síncronos con ciclos o necesidades de ejecución más complejos.
+
+    No pretende representar sistemas asíncronos como ROS 2, cuyo ciclo se
+    organiza mediante eventos, callbacks y temporizadores en lugar de
+    llamadas a ``step()``.
+    """
 
     def __init__(self):
         self._has_completed_step = False

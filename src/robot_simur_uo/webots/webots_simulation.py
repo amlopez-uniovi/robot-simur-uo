@@ -13,7 +13,20 @@ except ImportError:
 
 
 class WebotsSimulation(ISynchronousSimulation):
-    """Simulación síncrona controlada mediante la API de Webots."""
+    """Adapta el ciclo síncrono de Webots al contrato de simulación.
+
+    La clase mantiene una única instancia de ``controller.Robot`` y el paso
+    temporal compartido por los robots del entorno. De este modo, los robots
+    acceden a sus dispositivos, pero no son responsables de hacer avanzar el
+    reloj del mundo.
+
+    Aunque actualmente sea una envoltura pequeña, preserva la separación entre
+    simulación y robot y deja un lugar claro para futuras responsabilidades del
+    entorno (tiempo simulado, reinicio, finalización o coordinación de varios
+    robots). Además, permite que otros simuladores síncronos implementen el
+    mismo ciclo sin modificar los controladores ni atribuirles ``step()`` a
+    los robots.
+    """
 
     def __init__(self, time_step=64):
         super().__init__()
